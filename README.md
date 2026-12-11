@@ -171,10 +171,13 @@ a debug build:
 ./gradlew :apps:files:assembleRelease -Pseca.signReleaseWithDebugKey
 ```
 
-The engine has its own tests:
+The engine has its own tests. Clippy is not part of the pinned toolchain, since
+the build does not need it, so add it once first:
 
 ```sh
-cd rust/file_engine && cargo test && cargo clippy --all-targets
+cd rust/file_engine
+rustup component add clippy
+cargo test && cargo clippy --all-targets
 ```
 
 ## 🙏 Donations
