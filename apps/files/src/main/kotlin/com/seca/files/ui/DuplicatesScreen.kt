@@ -19,7 +19,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,7 +58,7 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun DuplicatesScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
+fun DuplicatesScreen(vm: FilesViewModel, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
     val state by vm.duplicates.collectAsState()
     val operation by vm.operation.collectAsState()
     val dialogs = LocalDialogs.current
@@ -80,7 +79,6 @@ fun DuplicatesScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem
     }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             if (chosenItems.isNotEmpty()) {
                 SecaChoiceBar(
@@ -99,7 +97,7 @@ fun DuplicatesScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem
                 if (state is DuplicatesState.Done) TextButton(onClick = vm::findDuplicates) { Text(stringResource(R.string.search_again)) }
             }
         },
-        bottomBar = { OperationHost(vm) },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier

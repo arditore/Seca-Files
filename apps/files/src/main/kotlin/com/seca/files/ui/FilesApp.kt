@@ -7,9 +7,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -17,7 +14,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -42,25 +38,15 @@ fun FilesApp(vm: FilesViewModel = viewModel()) {
         // The last crash, offered once, read before it goes anywhere.
         SecaCrashNotice()
         val context = LocalContext.current
-        val resources = LocalResources.current
-        val snackbar = remember { SnackbarHostState() }
         val dialogs = remember { Dialogs() }
         LifecycleResumeEffect(Unit) {
             vm.onResume()
             onPauseOrDispose { }
         }
-        LaunchedEffect(Unit) {
-            vm.notices.collect { notice ->
-                val action = notice.action
-                val result = snackbar.showSnackbar(
-                    message = context.resolve(notice.text),
-                    actionLabel = action?.let { resources.getString(it.label) },
-                    withDismissAction = action == null,
-                    duration = if (action != null) SnackbarDuration.Long else SnackbarDuration.Short,
-                )
-                if (result == SnackbarResult.ActionPerformed) action?.run?.invoke()
-            }
-        }
+        // No message for what went through: the screen already shows it. Only a failure is
+        // said, in a dialog, because one that slid away could be missed and leave the owner
+        // believing a copy was made.
+        LaunchedEffect(Unit) { vm.problems.collect(dialogs::report) }
         BackHandler(enabled = vm.backStack.size > 1) { vm.back() }
 
         val openItem: (FileItem, List<FileItem>) -> Unit = { item, all ->
@@ -69,7 +55,7 @@ fun FilesApp(vm: FilesViewModel = viewModel()) {
                 item.isDirectory && item.isDocument -> vm.open(Screen.DocumentFolder(item.path, item.name))
                 item.isDirectory -> vm.open(Screen.Folder(item.path))
                 // Another app's document, or a kind this app cannot show: the app that can.
-                item.isDocument || preview == PreviewType.None -> openWith(context, item)
+                item.isDocument || preview == PreviewType.None -> openWith(context, item, onProblem = dialogs::report)
                 preview == PreviewType.Image -> vm.open(
                     Screen.Preview(
                         item.path,
@@ -92,17 +78,17 @@ fun FilesApp(vm: FilesViewModel = viewModel()) {
                 label = "screens",
             ) { (screen, _) ->
                 when (screen) {
-                    Screen.Home -> HomeScreen(vm, snackbar, openItem)
-                    is Screen.Folder -> FolderScreen(vm, screen.path, null, snackbar, openItem)
-                    is Screen.DocumentFolder -> FolderScreen(vm, screen.uri, screen.title, snackbar, openItem)
-                    is Screen.Files -> CategoryScreen(vm, screen.category, snackbar, openItem)
-                    Screen.Favorites -> FavoritesScreen(vm, snackbar, openItem)
-                    is Screen.Search -> FolderSearchScreen(vm, screen.under, snackbar, openItem)
-                    Screen.Trash -> TrashScreen(vm, snackbar)
-                    Screen.Storage -> StorageScreen(vm, snackbar, openItem)
-                    Screen.Duplicates -> DuplicatesScreen(vm, snackbar, openItem)
+                    Screen.Home -> HomeScreen(vm, openItem)
+                    is Screen.Folder -> FolderScreen(vm, screen.path, null, openItem)
+                    is Screen.DocumentFolder -> FolderScreen(vm, screen.uri, screen.title, openItem)
+                    is Screen.Files -> CategoryScreen(vm, screen.category, openItem)
+                    Screen.Favorites -> FavoritesScreen(vm, openItem)
+                    is Screen.Search -> FolderSearchScreen(vm, screen.under, openItem)
+                    Screen.Trash -> TrashScreen(vm)
+                    Screen.Storage -> StorageScreen(vm, openItem)
+                    Screen.Duplicates -> DuplicatesScreen(vm, openItem)
                     Screen.Settings -> SettingsScreen(vm)
-                    is Screen.Preview -> PreviewScreen(vm, screen.path, screen.siblings, snackbar)
+                    is Screen.Preview -> PreviewScreen(vm, screen.path, screen.siblings)
                 }
             }
             DialogHost(vm, dialogs)
@@ -116,6 +102,9 @@ private fun DialogHost(vm: FilesViewModel, dialogs: Dialogs) {
     val settings by vm.settings.collectAsState()
     conflict?.let { pending ->
         ConflictDialog(pending, onAnswer = vm::answerConflict, onCancel = vm::cancelOperation)
+    }
+    dialogs.problem?.let { problem ->
+        ProblemDialog(problem, onDismiss = dialogs::dismissProblem)
     }
     val close = { dialogs.request = null }
     when (val request = dialogs.request) {

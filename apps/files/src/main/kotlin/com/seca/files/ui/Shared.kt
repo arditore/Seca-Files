@@ -5,20 +5,22 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Snackbar
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,9 +34,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.seca.core.design.SecaIcons
 import com.seca.core.design.component.SecaChoiceAction
@@ -49,6 +59,7 @@ import com.seca.core.files.model.FileItem
 import com.seca.core.files.model.FileKind
 import com.seca.files.FilesViewModel
 import com.seca.files.R
+import com.seca.files.UiText
 import com.seca.files.openWith
 import com.seca.files.share
 import kotlinx.coroutines.delay
@@ -64,14 +75,26 @@ sealed interface DialogRequest {
 
 class Dialogs {
     var request by mutableStateOf<DialogRequest?>(null)
+
+    /** Something that did not go through, said in a dialog until it is read. */
+    var problem by mutableStateOf<UiText?>(null)
+        private set
+
+    fun report(problem: UiText) {
+        this.problem = problem
+    }
+
+    fun dismissProblem() {
+        problem = null
+    }
 }
 
 val LocalDialogs = staticCompositionLocalOf { Dialogs() }
 
 /**
- * Asks for [items] to be deleted the right way: straight to the trash with an undo when the
- * trash can take them all, after a confirmation when the owner asked for one, and always after
- * a plain warning when they would be gone for good.
+ * Asks for [items] to be deleted the right way: straight to the trash, which can give them
+ * back, when it can take them all; after a confirmation when the owner asked for one; and
+ * always after a plain warning when they would be gone for good.
  */
 fun requestDelete(vm: FilesViewModel, dialogs: Dialogs, items: List<FileItem>) {
     if (items.isEmpty()) return
@@ -102,7 +125,7 @@ fun FileChoiceBar(
     val favorites by vm.favoritePaths.collectAsState()
     val single = chosen.singleOrNull()
     val actions = buildList {
-        if (chosen.none { it.isDirectory }) add(SecaChoiceAction(SecaIcons.Share, stringResource(R.string.share)) { share(context, chosen) })
+        if (chosen.none { it.isDirectory }) add(SecaChoiceAction(SecaIcons.Share, stringResource(R.string.share)) { share(context, chosen, dialogs::report) })
         add(
             SecaChoiceAction(SecaIcons.Delete, stringResource(R.string.delete)) {
                 requestDelete(vm, dialogs, chosen)
@@ -140,7 +163,7 @@ fun FileChoiceBar(
             if (!single.isDirectory) {
                 add(
                     SecaChoiceAction(FilesIcons.OpenWith, stringResource(R.string.open_with)) {
-                        openWith(context, single, choose = true)
+                        openWith(context, single, choose = true, onProblem = dialogs::report)
                         onClear()
                     },
                 )
@@ -279,16 +302,42 @@ fun OperationHost(vm: FilesViewModel, modifier: Modifier = Modifier) {
 
 private const val OPERATION_BAR_DELAY = 350L
 
-/** The suite's snackbar, with its action in the accent colour. */
+/**
+ * What stands along the bottom of a screen: the paste bar, the operation under way. Kept above
+ * the phone's own navigation bar, which the app draws behind; without this the gesture handle
+ * sat on top of the card.
+ */
 @Composable
-fun FilesSnackbarHost(state: SnackbarHostState) {
-    SnackbarHost(state) { data ->
-        Snackbar(
-            snackbarData = data,
-            containerColor = MaterialTheme.colorScheme.inverseSurface,
-            contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-            actionColor = MaterialTheme.colorScheme.inversePrimary,
-        )
+fun BottomBars(content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.navigationBarsPadding(), content = content)
+}
+
+/**
+ * A share of a whole as a flat, rounded bar: the storage used, a folder against the largest.
+ * Still, because what it shows is still; the wavy indicator is for work under way.
+ */
+@Composable
+fun UsageMeter(fraction: Float, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val share = fraction.coerceIn(0f, 1f)
+    Canvas(
+        modifier
+            .fillMaxWidth()
+            .semantics { progressBarRangeInfo = ProgressBarRangeInfo(share, 0f..1f) },
+    ) {
+        val radius = CornerRadius(size.height / 2, size.height / 2)
+        drawRoundRect(color = colors.primaryContainer, cornerRadius = radius)
+        if (share > 0f) {
+            // Never thinner than it is tall: a sliver that rounds to nothing would read as empty.
+            val width = (size.width * share).coerceAtLeast(size.height)
+            drawRoundRect(
+                color = colors.primary,
+                topLeft = Offset(if (rtl) size.width - width else 0f, 0f),
+                size = Size(width, size.height),
+                cornerRadius = radius,
+            )
+        }
     }
 }
 

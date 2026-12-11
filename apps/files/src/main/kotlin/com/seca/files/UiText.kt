@@ -16,8 +16,3 @@ sealed interface UiText {
     /** What went wrong, and with how many more items it went wrong too. */
     data class Failure(val error: FileError, val others: Int = 0) : UiText
 }
-
-/** A line at the bottom of the screen, and what its button undoes, if it has one. */
-data class Notice(val text: UiText, val action: NoticeAction? = null)
-
-data class NoticeAction(@param:StringRes val label: Int, val run: () -> Unit)

@@ -68,7 +68,7 @@
     <string name="colors_local_hint">Seca Contacts yüklü değil, bu yüzden bu renkler yalnızca Seca Files için geçerli.</string>
     <string name="colors_shared_hint">Diğer Seca uygulamalarıyla paylaşılır: burada yapılan değişiklik hepsinde görünür.</string>
     <string name="confirm_trash">Çöp kutusuna atmadan önce sor</string>
-    <string name="confirm_trash_hint">Aksi halde hemen olur, geri alma imkânıyla</string>
+    <string name="confirm_trash_hint">Aksi halde doğrudan çöp kutusuna gider ve oradan geri yüklenebilir</string>
     <string name="conflict_folder_message">Burada bu adda bir klasör zaten var.</string>
     <string name="conflict_for_all">Tüm çakışmalarda aynısını yap</string>
     <string name="conflict_keep_both">İkisini de tut</string>
@@ -77,10 +77,6 @@
     <string name="conflict_replace">Değiştir</string>
     <string name="conflict_skip">Atla</string>
     <string name="conflict_title">“%1$s” zaten var</string>
-    <plurals name="copied">
-        <item quantity="one">%d öğe kopyalandı</item>
-        <item quantity="other">%d öğe kopyalandı</item>
-    </plurals>
     <plurals name="copies_of">
         <item quantity="one">%1$d kopya · her biri %2$s</item>
         <item quantity="other">%1$d kopya · her biri %2$s</item>
@@ -101,10 +97,6 @@
         <item quantity="other">%d öğe kalıcı olarak silinsin mi?</item>
     </plurals>
     <string name="delete_forever_one">“%1$s” kalıcı olarak silinsin mi?</string>
-    <plurals name="deleted_forever">
-        <item quantity="one">%d öğe kalıcı olarak silindi</item>
-        <item quantity="other">%d öğe kalıcı olarak silindi</item>
-    </plurals>
     <string name="deleted_on">Silindi: %1$s · %2$s</string>
     <string name="descending">Azalan</string>
     <string name="detail_contents">İçerik</string>
@@ -155,11 +147,8 @@
     <string name="error_unsupported">“%1$s”, Seca Files’ın okuyamadığı bir biçimde.</string>
     <string name="extract">Çıkar</string>
     <string name="extract_here">Buraya çıkar</string>
-    <string name="extracted">Yeni bir klasöre çıkarıldı</string>
     <string name="favorite">Favori</string>
-    <string name="favorite_added">“%1$s” favorilere eklendi</string>
     <string name="favorite_missing">Artık yok</string>
-    <string name="favorite_removed">“%1$s” favorilerden çıkarıldı</string>
     <string name="favorites">Favoriler</string>
     <string name="find_duplicates">Kopyaları bul</string>
     <string name="folders_first">Önce klasörler</string>
@@ -202,10 +191,6 @@
     <string name="more_options">Diğer seçenekler</string>
     <string name="move_here">Buraya taşı</string>
     <string name="move_to_trash">Çöp kutusuna at</string>
-    <plurals name="moved">
-        <item quantity="one">%d öğe taşındı</item>
-        <item quantity="other">%d öğe taşındı</item>
-    </plurals>
     <string name="new_folder">Yeni klasör</string>
     <string name="no_app_to_open">Bu telefondaki hiçbir uygulama bu dosyayı açamıyor</string>
     <string name="no_duplicates">Kopya yok</string>
@@ -254,21 +239,9 @@
     <string name="privacy_thumbnails">Küçük resimler bellekte oluşturulur, depolama alanına hiç yazılmaz</string>
     <string name="progress_of">%1$s / %2$s</string>
     <string name="protection">Koruma</string>
-    <plurals name="ready_to_paste_copy">
-        <item quantity="one">%d öğe yapıştırılmaya hazır: bir klasör aç</item>
-        <item quantity="other">%d öğe yapıştırılmaya hazır: bir klasör aç</item>
-    </plurals>
-    <plurals name="ready_to_paste_move">
-        <item quantity="one">%d öğe taşınmaya hazır: bir klasör aç</item>
-        <item quantity="other">%d öğe taşınmaya hazır: bir klasör aç</item>
-    </plurals>
     <string name="recent_searches">Son aramalar</string>
     <string name="rename">Yeniden adlandır</string>
     <string name="restore">Geri yükle</string>
-    <plurals name="restored">
-        <item quantity="one">%d öğe geri yüklendi</item>
-        <item quantity="other">%d öğe geri yüklendi</item>
-    </plurals>
     <string name="search">Ara</string>
     <string name="search_again">Yeniden ara</string>
     <string name="search_files">Dosyalarda ara</string>
@@ -280,7 +253,7 @@
     <string name="secure_erase_hint">Bir dosyayı silmek yerini boşaltır ama üzerine yazmaz. Flash bellekte hiçbir uygulama silinen bir dosyanın kurtarılamayacağını garanti edemez.</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_about_hint">Sürüm, lisans</string>
-    <string name="settings_appearance_hint">Tema, palet, sıra</string>
+    <string name="settings_appearance_hint">Tema, palet, uygulama adları</string>
     <string name="settings_display_hint">Izgara, gizli dosyalar, sıralama</string>
     <string name="settings_privacy_hint">Telefonda kalanlar, izinler</string>
     <string name="settings_protection_hint">Uygulama kilidi, gizli ekran</string>
@@ -291,10 +264,6 @@
     <string name="show_hidden">Gizli dosyaları göster</string>
     <string name="show_hidden_hint">Adı nokta ile başlayan dosya ve klasörler</string>
     <string name="show_list">Liste olarak göster</string>
-    <plurals name="skipped">
-        <item quantity="one">%d öğe atlandı</item>
-        <item quantity="other">%d öğe atlandı</item>
-    </plurals>
     <string name="slide_number">Slayt %1$d</string>
     <string name="sort_by">Sırala</string>
     <string name="sort_date">Tarih</string>
@@ -303,10 +272,6 @@
     <string name="sort_size">Boyut</string>
     <string name="sort_type">Tür</string>
     <string name="stop">Durdur</string>
-    <plurals name="stopped_after">
-        <item quantity="one">%d öğeden sonra durduruldu</item>
-        <item quantity="other">%d öğeden sonra durduruldu</item>
-    </plurals>
     <string name="storage">Depolama</string>
     <string name="storage_analysis">Depolama analizi</string>
     <string name="storage_analysis_hint">Yeri neyin kapladığı</string>
@@ -342,12 +307,7 @@
         <item quantity="other">Dosyalar %d gün sonra kalıcı olarak silinir.</item>
     </plurals>
     <string name="trash_rule_forever">Dosyalar sen çöp kutusunu boşaltana kadar kalır.</string>
-    <plurals name="trashed">
-        <item quantity="one">%d öğe çöp kutusuna atıldı</item>
-        <item quantity="other">%d öğe çöp kutusuna atıldı</item>
-    </plurals>
     <string name="try_again">Yeniden dene</string>
-    <string name="undo">Geri al</string>
     <string name="unfavorite">Favorilerden çıkar</string>
     <string name="used_of">%1$s / %2$s kullanılıyor</string>
     <string name="used_of_total">/ %1$s kullanılıyor</string>

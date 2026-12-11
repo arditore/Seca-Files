@@ -25,7 +25,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,7 +62,6 @@ fun FolderScreen(
     vm: FilesViewModel,
     path: String,
     documentTitle: String?,
-    snackbar: SnackbarHostState,
     onOpenItem: (FileItem, List<FileItem>) -> Unit,
 ) {
     val context = LocalContext.current
@@ -74,6 +72,7 @@ fun FolderScreen(
     val favorites by vm.favoritePaths.collectAsState()
     val clipboard by vm.clipboard.collectAsState()
     val volumes by vm.volumes.collectAsState()
+    val operation by vm.operation.collectAsState()
     var chosen by rememberChosen()
     val chosenItems = state.items.filter { it.path in chosen }
     // Files chosen in a folder that changed since are let go rather than acted on blind.
@@ -89,7 +88,6 @@ fun FolderScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             if (chosenItems.isNotEmpty()) {
                 FileChoiceBar(
@@ -135,14 +133,15 @@ fun FolderScreen(
             }
         },
         bottomBar = {
-            Column {
+            BottomBars {
                 clipboard?.let { clip ->
-                    // A folder cannot be pasted into itself or below itself; the button says so by being off.
+                    // A folder cannot be pasted into itself or below itself, and nothing is pasted
+                    // while another copy runs; the button says so by being off.
                     val intoItself = clip.items.any { it.isDirectory && (path == it.path || path.startsWith(it.path + "/")) }
                     PasteBar(
                         count = clip.items.size,
                         move = clip.move,
-                        canPaste = !intoItself,
+                        canPaste = !intoItself && operation == null,
                         onPaste = { vm.paste(path) },
                         onCancel = vm::clearClipboard,
                     )

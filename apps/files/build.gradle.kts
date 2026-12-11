@@ -19,6 +19,10 @@ android {
         versionName = "0.1.0-alpha1"
     }
     buildFeatures { compose = true }
+    // The app's own unit tests check names and constants, not resources. Merging a test
+    // manifest without the libraries' would only warn that the notification permission the
+    // main manifest removes is not there to remove.
+    testOptions { unitTests.isIncludeAndroidResources = false }
 }
 
 dependencies {

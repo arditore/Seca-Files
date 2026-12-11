@@ -46,7 +46,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -115,7 +114,7 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun PreviewScreen(vm: FilesViewModel, path: String, siblings: List<String>, snackbar: SnackbarHostState) {
+fun PreviewScreen(vm: FilesViewModel, path: String, siblings: List<String>) {
     val context = LocalContext.current
     val dialogs = LocalDialogs.current
     val pages = siblings.ifEmpty { listOf(path) }
@@ -129,13 +128,12 @@ fun PreviewScreen(vm: FilesViewModel, path: String, siblings: List<String>, snac
     }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             SecaTopBar(title = File(current).name, onBack = vm::back) {
                 val shown = item
                 if (shown != null) {
-                    IconButton(onClick = { share(context, listOf(shown)) }) { Icon(SecaIcons.Share, contentDescription = stringResource(R.string.share)) }
-                    IconButton(onClick = { openWith(context, shown, choose = true) }) {
+                    IconButton(onClick = { share(context, listOf(shown), dialogs::report) }) { Icon(SecaIcons.Share, contentDescription = stringResource(R.string.share)) }
+                    IconButton(onClick = { openWith(context, shown, choose = true, onProblem = dialogs::report) }) {
                         Icon(FilesIcons.OpenWith, contentDescription = stringResource(R.string.open_with))
                     }
                     IconButton(onClick = { dialogs.request = DialogRequest.Details(shown) }) {
@@ -147,7 +145,7 @@ fun PreviewScreen(vm: FilesViewModel, path: String, siblings: List<String>, snac
                 }
             }
         },
-        bottomBar = { OperationHost(vm) },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier
@@ -448,6 +446,7 @@ private const val A4 = 210f / 297f
 @Composable
 private fun DocumentView(item: FileItem) {
     val context = LocalContext.current
+    val dialogs = LocalDialogs.current
     val content by produceState<FileResult<DocumentContent>?>(null, item.path) { value = DocumentText.read(File(item.path)) }
     when (val result = content) {
         null -> Box(Modifier.fillMaxSize()) { LoadingIndicator(Modifier.align(Alignment.Center)) }
@@ -455,7 +454,7 @@ private fun DocumentView(item: FileItem) {
             title = stringResource(R.string.cannot_show_document),
             description = context.failure(result.error),
             icon = FilesIcons.Warning,
-            action = { Button(onClick = { openWith(context, item, choose = true) }) { Text(stringResource(R.string.open_with)) } },
+            action = { Button(onClick = { openWith(context, item, choose = true, onProblem = dialogs::report) }) { Text(stringResource(R.string.open_with)) } },
         )
         is FileResult.Ok -> when (val doc = result.value) {
             is DocumentContent.Text -> TextLines(doc.text, doc.truncated, monospace = true)
@@ -561,6 +560,7 @@ private val CELL_WIDTH = 132.dp
 @Composable
 private fun ArchiveView(vm: FilesViewModel, item: FileItem) {
     val context = LocalContext.current
+    val dialogs = LocalDialogs.current
     val listing by produceState<FileResult<List<ArchiveEntry>>?>(null, item.path) { value = Archives.list(File(item.path)) }
     when (val result = listing) {
         null -> Box(Modifier.fillMaxSize()) { LoadingIndicator(Modifier.align(Alignment.Center)) }
@@ -568,7 +568,7 @@ private fun ArchiveView(vm: FilesViewModel, item: FileItem) {
             title = stringResource(R.string.cannot_open_archive),
             description = context.failure(result.error),
             icon = FilesIcons.Warning,
-            action = { Button(onClick = { openWith(context, item, choose = true) }) { Text(stringResource(R.string.open_with)) } },
+            action = { Button(onClick = { openWith(context, item, choose = true, onProblem = dialogs::report) }) { Text(stringResource(R.string.open_with)) } },
         )
         is FileResult.Ok -> {
             val entries = result.value
@@ -632,6 +632,7 @@ private const val MAX_ENTRIES_SHOWN = 2_000
 @Composable
 private fun ApkView(item: FileItem) {
     val context = LocalContext.current
+    val dialogs = LocalDialogs.current
     val pm = context.packageManager
     val info by produceState<PackageInfo?>(null, item.path) {
         value = withContext(Dispatchers.IO) {
@@ -688,7 +689,7 @@ private fun ApkView(item: FileItem) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 16.dp),
         )
-        Button(onClick = { openWith(context, item) }, modifier = Modifier.padding(top = 20.dp)) { Text(stringResource(R.string.install)) }
+        Button(onClick = { openWith(context, item, onProblem = dialogs::report) }, modifier = Modifier.padding(top = 20.dp)) { Text(stringResource(R.string.install)) }
     }
 }
 
@@ -712,6 +713,7 @@ private fun installedInfo(pm: PackageManager, name: String): PackageInfo =
 @Composable
 private fun NoPreview(item: FileItem) {
     val context = LocalContext.current
+    val dialogs = LocalDialogs.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -728,6 +730,6 @@ private fun NoPreview(item: FileItem) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 16.dp),
         )
-        Button(onClick = { openWith(context, item, choose = true) }, modifier = Modifier.padding(top = 20.dp)) { Text(stringResource(R.string.open_with)) }
+        Button(onClick = { openWith(context, item, choose = true, onProblem = dialogs::report) }, modifier = Modifier.padding(top = 20.dp)) { Text(stringResource(R.string.open_with)) }
     }
 }

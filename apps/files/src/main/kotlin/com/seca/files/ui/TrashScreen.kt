@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -62,7 +61,7 @@ import java.io.File
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun TrashScreen(vm: FilesViewModel, snackbar: SnackbarHostState) {
+fun TrashScreen(vm: FilesViewModel) {
     val entries by vm.trash.collectAsState()
     val settings by vm.settings.collectAsState()
     LaunchedEffect(Unit) { vm.refreshTrash() }
@@ -96,7 +95,6 @@ fun TrashScreen(vm: FilesViewModel, snackbar: SnackbarHostState) {
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             if (chosenEntries.isNotEmpty()) {
                 SecaChoiceBar(
@@ -118,7 +116,7 @@ fun TrashScreen(vm: FilesViewModel, snackbar: SnackbarHostState) {
                 if (list.isNotEmpty()) TextButton(onClick = { confirm = list }) { Text(stringResource(R.string.empty_trash)) }
             }
         },
-        bottomBar = { OperationHost(vm) },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier

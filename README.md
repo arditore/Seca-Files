@@ -43,9 +43,9 @@ Seca Files is **in alpha**.
   bar and a cancel button. When a name is taken you choose: replace, keep both,
   skip, or merge two folders. A copy is written under a temporary name and only
   takes its real one once complete, so a copy cut short never looks whole.
-- **A real trash.** Deleting is undoable from the message that follows, and
-  from the trash itself, until it empties on its own after the number of days
-  you choose (30 by default). Restoring puts a file back where it was, and
+- **A real trash.** What you delete waits there, ready to be restored, until
+  the trash empties on its own after the number of days you choose (30 by
+  default). Restoring puts a file back where it was, and
   makes its folder again if that has gone. How it works:
   [docs/files/trash.md](docs/files/trash.md).
 - **Search** by name across every volume. Case and accents do not matter, so
@@ -69,6 +69,8 @@ Seca Files is **in alpha**.
   Downloads and in the APK category.
 - **Details and checksum** of any file, to compare a download with the value its
   site publishes.
+- **No pop-up messages.** What went through is already on the screen, so the
+  app does not say it again. Only a failure is told, in a dialog you close.
 - **App lock and private screen**, as in the other Seca apps.
 
 ## 🔒 What stays on the phone
@@ -105,10 +107,9 @@ What Android does not let any file manager do, and how the app deals with it:
 ## 🎨 Part of the suite
 
 Seca Files uses the suite's design system unchanged: the same components, the
-same palettes, the black theme for OLED screens, the bar that opens the other
-Seca apps. With Seca Contacts installed, a palette picked in any Seca app is
-the palette of all four. Without it, Seca Files keeps its own choice and works
-the same on its own.
+same palettes, the black theme for OLED screens. With Seca Contacts installed,
+a palette picked in any Seca app is the palette of all four. Without it, Seca
+Files keeps its own choice and works the same on its own.
 
 The shared modules are a copy of those in the Seca repository, kept in step as
 [docs/shared-modules.md](docs/shared-modules.md) describes.

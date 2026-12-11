@@ -46,9 +46,9 @@ was installed, and the Seca apps can be installed in any order.
 ## Between Seca apps
 
 `com.seca.permission.BACKUP`, a signature permission declared by every Seca app.
-Seca Files uses it for one thing: the order of the apps in the suite bar, which
-the Seca apps tell each other when you change it in the settings. Only apps
-signed with the same key can send or hear that message. Android does not show
+Seca Files uses it for one thing: the "Plain names" switch in the settings,
+which the Seca apps tell each other so that all their launcher icons change
+together. Only apps signed with the same key can send or hear that message. Android does not show
 signature permissions, because no other app can hold them.
 
 ## What it does not ask for

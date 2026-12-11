@@ -42,12 +42,11 @@ that the copies become identical again.
 
 **`core/suite`**
 
-- `AndroidManifest.xml`: `<queries>` lists `com.seca.files`, so the suite bar
-  can find it.
 - `values/strings.xml`: `auto_keep_count` is marked as not needing a plural (it
   is only ever 3, 7, 14 or 30).
-- `AutoBackupSection.kt`: the number of copies kept is held in a
-  `mutableIntStateOf`, as lint suggests.
+- `AutoBackupSection.kt`: the number of copies kept and the time of the last
+  backup are held in `mutableIntStateOf` and `mutableLongStateOf`, as lint
+  suggests.
 
 **`build-logic`**
 
@@ -57,10 +56,6 @@ that the copies become identical again.
 - `CargoAndroidBuild`: builds `rust/file_engine` with the NDK, for each ABI.
 - Lint treats warnings as errors in the libraries too, and leaves out the
   "newer version available" checks, as the apps already did.
-
-The suite side of the integration (the other three apps opening Seca Files
-from their bar) is a change to Seca itself, not to this repository. It lives on
-the local branch `feat/seca-files` until it is proposed there.
 
 ## Syncing
 

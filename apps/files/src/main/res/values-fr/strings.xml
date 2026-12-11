@@ -71,7 +71,7 @@
     <string name="colors_local_hint">Seca Contacts n’est pas installé : ces couleurs ne valent que pour Seca Files.</string>
     <string name="colors_shared_hint">Partagées avec les autres applis Seca : un changement ici s’applique à toutes.</string>
     <string name="confirm_trash">Demander avant de mettre à la corbeille</string>
-    <string name="confirm_trash_hint">Sinon c’est immédiat, avec la possibilité d’annuler</string>
+    <string name="confirm_trash_hint">Sinon tout part directement dans la corbeille, d’où on peut le restaurer</string>
     <string name="conflict_folder_message">Un dossier porte déjà ce nom ici.</string>
     <string name="conflict_for_all">Faire de même pour tous les conflits</string>
     <string name="conflict_keep_both">Garder les deux</string>
@@ -80,11 +80,6 @@
     <string name="conflict_replace">Remplacer</string>
     <string name="conflict_skip">Ignorer</string>
     <string name="conflict_title">« %1$s » existe déjà</string>
-    <plurals name="copied">
-        <item quantity="one">%d élément copié</item>
-        <item quantity="many">%d éléments copiés</item>
-        <item quantity="other">%d éléments copiés</item>
-    </plurals>
     <plurals name="copies_of">
         <item quantity="one">%1$d copie · %2$s chacune</item>
         <item quantity="many">%1$d copies · %2$s chacune</item>
@@ -108,11 +103,6 @@
         <item quantity="other">Supprimer définitivement %d éléments ?</item>
     </plurals>
     <string name="delete_forever_one">Supprimer définitivement « %1$s » ?</string>
-    <plurals name="deleted_forever">
-        <item quantity="one">%d élément supprimé définitivement</item>
-        <item quantity="many">%d éléments supprimés définitivement</item>
-        <item quantity="other">%d éléments supprimés définitivement</item>
-    </plurals>
     <string name="deleted_on">Supprimé : %1$s · %2$s</string>
     <string name="descending">Décroissant</string>
     <string name="detail_contents">Contenu</string>
@@ -164,11 +154,8 @@
     <string name="error_unsupported">« %1$s » est dans un format que Seca Files ne sait pas lire.</string>
     <string name="extract">Extraire</string>
     <string name="extract_here">Extraire ici</string>
-    <string name="extracted">Extrait dans un nouveau dossier</string>
     <string name="favorite">Favori</string>
-    <string name="favorite_added">« %1$s » ajouté aux favoris</string>
     <string name="favorite_missing">N’existe plus</string>
-    <string name="favorite_removed">« %1$s » retiré des favoris</string>
     <string name="favorites">Favoris</string>
     <string name="find_duplicates">Rechercher les doublons</string>
     <string name="folders_first">Dossiers en premier</string>
@@ -216,11 +203,6 @@
     <string name="more_options">Plus d’options</string>
     <string name="move_here">Déplacer ici</string>
     <string name="move_to_trash">Mettre à la corbeille</string>
-    <plurals name="moved">
-        <item quantity="one">%d élément déplacé</item>
-        <item quantity="many">%d éléments déplacés</item>
-        <item quantity="other">%d éléments déplacés</item>
-    </plurals>
     <string name="new_folder">Nouveau dossier</string>
     <string name="no_app_to_open">Aucune appli de ce téléphone ne sait ouvrir ce fichier</string>
     <string name="no_duplicates">Aucun doublon</string>
@@ -270,24 +252,9 @@
     <string name="privacy_thumbnails">Les miniatures sont créées en mémoire et jamais écrites sur le stockage</string>
     <string name="progress_of">%1$s sur %2$s</string>
     <string name="protection">Protection</string>
-    <plurals name="ready_to_paste_copy">
-        <item quantity="one">%d élément prêt à coller : ouvrez un dossier</item>
-        <item quantity="many">%d éléments prêts à coller : ouvrez un dossier</item>
-        <item quantity="other">%d éléments prêts à coller : ouvrez un dossier</item>
-    </plurals>
-    <plurals name="ready_to_paste_move">
-        <item quantity="one">%d élément prêt à déplacer : ouvrez un dossier</item>
-        <item quantity="many">%d éléments prêts à déplacer : ouvrez un dossier</item>
-        <item quantity="other">%d éléments prêts à déplacer : ouvrez un dossier</item>
-    </plurals>
     <string name="recent_searches">Recherches récentes</string>
     <string name="rename">Renommer</string>
     <string name="restore">Restaurer</string>
-    <plurals name="restored">
-        <item quantity="one">%d élément restauré</item>
-        <item quantity="many">%d éléments restaurés</item>
-        <item quantity="other">%d éléments restaurés</item>
-    </plurals>
     <string name="search">Rechercher</string>
     <string name="search_again">Relancer</string>
     <string name="search_files">Rechercher des fichiers</string>
@@ -299,7 +266,7 @@
     <string name="secure_erase_hint">Supprimer un fichier libère sa place sans l’écraser. Sur une mémoire flash, aucune appli ne peut garantir qu’un fichier supprimé soit irrécupérable.</string>
     <string name="settings">Paramètres</string>
     <string name="settings_about_hint">Version, licence</string>
-    <string name="settings_appearance_hint">Thème, palette, ordre</string>
+    <string name="settings_appearance_hint">Thème, palette, noms des applications</string>
     <string name="settings_display_hint">Grille, fichiers cachés, tri</string>
     <string name="settings_privacy_hint">Ce qui reste sur ce téléphone, autorisations</string>
     <string name="settings_protection_hint">Verrouillage, écran privé</string>
@@ -310,11 +277,6 @@
     <string name="show_hidden">Afficher les fichiers cachés</string>
     <string name="show_hidden_hint">Fichiers et dossiers dont le nom commence par un point</string>
     <string name="show_list">Afficher en liste</string>
-    <plurals name="skipped">
-        <item quantity="one">%d élément ignoré</item>
-        <item quantity="many">%d éléments ignorés</item>
-        <item quantity="other">%d éléments ignorés</item>
-    </plurals>
     <string name="slide_number">Diapositive %1$d</string>
     <string name="sort_by">Trier par</string>
     <string name="sort_date">Date</string>
@@ -323,11 +285,6 @@
     <string name="sort_size">Taille</string>
     <string name="sort_type">Type</string>
     <string name="stop">Arrêter</string>
-    <plurals name="stopped_after">
-        <item quantity="one">Arrêté après %d élément</item>
-        <item quantity="many">Arrêté après %d éléments</item>
-        <item quantity="other">Arrêté après %d éléments</item>
-    </plurals>
     <string name="storage">Stockage</string>
     <string name="storage_analysis">Analyse du stockage</string>
     <string name="storage_analysis_hint">Ce qui occupe la place</string>
@@ -365,13 +322,7 @@
         <item quantity="other">Les fichiers sont supprimés définitivement après %d jours.</item>
     </plurals>
     <string name="trash_rule_forever">Les fichiers restent jusqu’à ce que vous vidiez la corbeille.</string>
-    <plurals name="trashed">
-        <item quantity="one">%d élément mis à la corbeille</item>
-        <item quantity="many">%d éléments mis à la corbeille</item>
-        <item quantity="other">%d éléments mis à la corbeille</item>
-    </plurals>
     <string name="try_again">Réessayer</string>
-    <string name="undo">Annuler</string>
     <string name="unfavorite">Retirer des favoris</string>
     <string name="used_of">%1$s utilisés sur %2$s</string>
     <string name="used_of_total">utilisés sur %1$s</string>

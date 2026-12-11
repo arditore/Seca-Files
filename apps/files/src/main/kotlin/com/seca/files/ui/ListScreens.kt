@@ -14,7 +14,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,14 +46,13 @@ import kotlinx.coroutines.withContext
 /** The files of one category, gathered from every folder by the index. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun CategoryScreen(vm: FilesViewModel, category: Category, snackbar: SnackbarHostState, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
+fun CategoryScreen(vm: FilesViewModel, category: Category, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
     val files by remember(category) { vm.categoryFiles(category) }.collectAsState(null)
     LaunchedEffect(Unit) { vm.refreshIndex(maxAgeMillis = 60_000) }
     FileListScreen(
         vm = vm,
         title = categoryName(category),
         items = files,
-        snackbar = snackbar,
         onOpenItem = onOpenItem,
         empty = {
             SecaEmptyState(
@@ -69,7 +67,7 @@ fun CategoryScreen(vm: FilesViewModel, category: Category, snackbar: SnackbarHos
 
 /** Every favourite still on the storage; the home screen says which ones have gone missing. */
 @Composable
-fun FavoritesScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
+fun FavoritesScreen(vm: FilesViewModel, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
     val favorites by vm.favorites.collectAsState()
     val context = LocalContext.current
     // One stat per favourite: off the main thread, so a folder on a slow card cannot stall a frame.
@@ -82,7 +80,6 @@ fun FavoritesScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem:
         vm = vm,
         title = stringResource(R.string.favorites),
         items = items,
-        snackbar = snackbar,
         onOpenItem = { item, all -> if (item.isDirectory) vm.open(Screen.Folder(item.path)) else onOpenItem(item, all) },
         empty = {
             SecaEmptyState(
@@ -96,7 +93,7 @@ fun FavoritesScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem:
 
 /** A search limited to one folder and what is under it. */
 @Composable
-fun FolderSearchScreen(vm: FilesViewModel, under: String?, snackbar: SnackbarHostState, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
+fun FolderSearchScreen(vm: FilesViewModel, under: String?, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
     val query by vm.query.collectAsState()
     val kinds by vm.kinds.collectAsState()
     val results by vm.results.collectAsState()
@@ -105,7 +102,6 @@ fun FolderSearchScreen(vm: FilesViewModel, under: String?, snackbar: SnackbarHos
     BackHandler(enabled = chosenItems.isNotEmpty()) { chosen = emptySet() }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             if (chosenItems.isNotEmpty()) {
                 FileChoiceBar(
@@ -135,7 +131,7 @@ fun FolderSearchScreen(vm: FilesViewModel, under: String?, snackbar: SnackbarHos
                 KindFilters(kinds, vm::toggleKind, Modifier.padding(top = 8.dp))
             }
         },
-        bottomBar = { OperationHost(vm) },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier
@@ -154,7 +150,6 @@ private fun FileListScreen(
     vm: FilesViewModel,
     title: String,
     items: List<FileItem>?,
-    snackbar: SnackbarHostState,
     onOpenItem: (FileItem, List<FileItem>) -> Unit,
     empty: @Composable () -> Unit,
     subtitle: String? = null,
@@ -167,7 +162,6 @@ private fun FileListScreen(
     BackHandler(enabled = chosenItems.isNotEmpty()) { chosen = emptySet() }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             if (chosenItems.isNotEmpty()) {
                 FileChoiceBar(
@@ -188,7 +182,7 @@ private fun FileListScreen(
                 }
             }
         },
-        bottomBar = { OperationHost(vm) },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier

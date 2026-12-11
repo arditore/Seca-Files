@@ -23,13 +23,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,14 +42,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.seca.core.design.SecaAppIdentity
 import com.seca.core.design.SecaIcons
 import com.seca.core.design.component.IconBadge
 import com.seca.core.design.component.SecaGroupItem
 import com.seca.core.design.component.SecaSearchField
 import com.seca.core.design.component.SecaSectionLabel
 import com.seca.core.design.component.SecaSettingRow
-import com.seca.core.design.component.SecaSuiteBar
 import com.seca.core.files.fs.StorageVolumeInfo
 import com.seca.core.files.index.Category
 import com.seca.core.files.index.CategorySummary
@@ -63,13 +58,11 @@ import com.seca.core.files.model.FileTypes
 import com.seca.files.FilesViewModel
 import com.seca.files.R
 import com.seca.files.Screen
-import com.seca.files.openSibling
 import com.seca.files.requestAllFilesAccess
 import java.io.File
 
 @Composable
-fun HomeScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
-    val context = LocalContext.current
+fun HomeScreen(vm: FilesViewModel, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
     val query by vm.query.collectAsState()
     val kinds by vm.kinds.collectAsState()
     val searching = query.isNotBlank() || kinds.isNotEmpty()
@@ -84,7 +77,6 @@ fun HomeScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (Fil
     }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             if (chosenItems.isNotEmpty()) {
                 FileChoiceBar(
@@ -119,12 +111,7 @@ fun HomeScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (Fil
                 }
             }
         },
-        bottomBar = {
-            Column {
-                OperationHost(vm)
-                SecaSuiteBar(current = SecaAppIdentity.Files, onSelect = { openSibling(context, it) })
-            }
-        },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier
@@ -296,7 +283,6 @@ private fun AccessCard(onAllow: () -> Unit, onPickFolder: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun VolumeRow(volume: StorageVolumeInfo, index: Int, count: Int, onClick: () -> Unit) {
     SecaGroupItem(index = index, count = count, onClick = onClick) {
@@ -332,10 +318,9 @@ private fun VolumeRow(volume: StorageVolumeInfo, index: Int, count: Int, onClick
                 )
             }
             val used = if (volume.totalBytes > 0) volume.usedBytes.toFloat() / volume.totalBytes else 0f
-            LinearWavyProgressIndicator(
-                progress = { used },
+            UsageMeter(
+                fraction = used,
                 modifier = Modifier
-                    .fillMaxWidth()
                     .padding(top = 14.dp)
                     .height(10.dp),
             )

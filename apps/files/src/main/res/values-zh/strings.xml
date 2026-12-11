@@ -65,7 +65,7 @@
     <string name="colors_local_hint">未安装 Seca Contacts，因此这些颜色只用于 Seca Files。</string>
     <string name="colors_shared_hint">与其他 Seca 应用共享：在这里修改，所有应用都会变化。</string>
     <string name="confirm_trash">移到回收站前询问</string>
-    <string name="confirm_trash_hint">否则立即执行，并可撤销</string>
+    <string name="confirm_trash_hint">否则直接移到回收站，可从那里恢复</string>
     <string name="conflict_folder_message">这里已有同名文件夹。</string>
     <string name="conflict_for_all">对所有冲突执行相同操作</string>
     <string name="conflict_keep_both">两者都保留</string>
@@ -74,9 +74,6 @@
     <string name="conflict_replace">替换</string>
     <string name="conflict_skip">跳过</string>
     <string name="conflict_title">“%1$s”已存在</string>
-    <plurals name="copied">
-        <item quantity="other">已复制 %d 项</item>
-    </plurals>
     <plurals name="copies_of">
         <item quantity="other">%1$d 份副本 · 每份 %2$s</item>
     </plurals>
@@ -94,9 +91,6 @@
         <item quantity="other">要永久删除 %d 项吗？</item>
     </plurals>
     <string name="delete_forever_one">要永久删除“%1$s”吗？</string>
-    <plurals name="deleted_forever">
-        <item quantity="other">已永久删除 %d 项</item>
-    </plurals>
     <string name="deleted_on">删除于 %1$s · %2$s</string>
     <string name="descending">降序</string>
     <string name="detail_contents">内容</string>
@@ -146,11 +140,8 @@
     <string name="error_unsupported">“%1$s”的格式 Seca Files 无法读取。</string>
     <string name="extract">解压</string>
     <string name="extract_here">解压到此处</string>
-    <string name="extracted">已解压到新文件夹</string>
     <string name="favorite">收藏</string>
-    <string name="favorite_added">已将“%1$s”加入收藏</string>
     <string name="favorite_missing">已不存在</string>
-    <string name="favorite_removed">已将“%1$s”移出收藏</string>
     <string name="favorites">收藏</string>
     <string name="find_duplicates">查找重复文件</string>
     <string name="folders_first">文件夹优先</string>
@@ -188,9 +179,6 @@
     <string name="more_options">更多选项</string>
     <string name="move_here">移到此处</string>
     <string name="move_to_trash">移到回收站</string>
-    <plurals name="moved">
-        <item quantity="other">已移动 %d 项</item>
-    </plurals>
     <string name="new_folder">新建文件夹</string>
     <string name="no_app_to_open">此手机上没有应用能打开此文件</string>
     <string name="no_duplicates">没有重复文件</string>
@@ -238,18 +226,9 @@
     <string name="privacy_thumbnails">缩略图在内存中生成，从不写入存储</string>
     <string name="progress_of">%1$s / %2$s</string>
     <string name="protection">保护</string>
-    <plurals name="ready_to_paste_copy">
-        <item quantity="other">%d 项可粘贴：请打开一个文件夹</item>
-    </plurals>
-    <plurals name="ready_to_paste_move">
-        <item quantity="other">%d 项可移动：请打开一个文件夹</item>
-    </plurals>
     <string name="recent_searches">最近搜索</string>
     <string name="rename">重命名</string>
     <string name="restore">恢复</string>
-    <plurals name="restored">
-        <item quantity="other">已恢复 %d 项</item>
-    </plurals>
     <string name="search">搜索</string>
     <string name="search_again">重新查找</string>
     <string name="search_files">搜索文件</string>
@@ -261,7 +240,7 @@
     <string name="secure_erase_hint">删除文件会释放空间，但不会覆盖它。在闪存上，没有应用能保证已删除的文件无法恢复。</string>
     <string name="settings">设置</string>
     <string name="settings_about_hint">版本、许可证</string>
-    <string name="settings_appearance_hint">主题、配色、顺序</string>
+    <string name="settings_appearance_hint">主题、配色、应用名称</string>
     <string name="settings_display_hint">网格、隐藏文件、排序</string>
     <string name="settings_privacy_hint">留在手机上的内容、权限</string>
     <string name="settings_protection_hint">应用锁、隐私屏幕</string>
@@ -272,9 +251,6 @@
     <string name="show_hidden">显示隐藏文件</string>
     <string name="show_hidden_hint">名称以点开头的文件和文件夹</string>
     <string name="show_list">以列表显示</string>
-    <plurals name="skipped">
-        <item quantity="other">已跳过 %d 项</item>
-    </plurals>
     <string name="slide_number">第 %1$d 张幻灯片</string>
     <string name="sort_by">排序方式</string>
     <string name="sort_date">日期</string>
@@ -283,9 +259,6 @@
     <string name="sort_size">大小</string>
     <string name="sort_type">类型</string>
     <string name="stop">停止</string>
-    <plurals name="stopped_after">
-        <item quantity="other">在 %d 项之后停止</item>
-    </plurals>
     <string name="storage">存储</string>
     <string name="storage_analysis">存储分析</string>
     <string name="storage_analysis_hint">是什么占用了空间</string>
@@ -319,11 +292,7 @@
         <item quantity="other">文件会在 %d 天后被永久删除。</item>
     </plurals>
     <string name="trash_rule_forever">文件会一直保留，直到你清空回收站。</string>
-    <plurals name="trashed">
-        <item quantity="other">已将 %d 项移到回收站</item>
-    </plurals>
     <string name="try_again">重试</string>
-    <string name="undo">撤销</string>
     <string name="unfavorite">取消收藏</string>
     <string name="used_of">已用 %1$s，共 %2$s</string>
     <string name="used_of_total">已用，共 %1$s</string>

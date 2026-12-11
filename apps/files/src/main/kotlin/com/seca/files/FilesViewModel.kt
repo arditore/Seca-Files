@@ -261,10 +261,8 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleFavorite(item: FileItem) = viewModelScope.launch {
         if (item.path in favoritePaths.value) {
             c.favorites.remove(item.path)
-            notify(Notice(UiText.Res(R.string.favorite_removed, listOf(item.name))))
         } else {
             c.favorites.add(item.path, item.isDirectory)
-            notify(Notice(UiText.Res(R.string.favorite_added, listOf(item.name))))
         }
     }
 
@@ -366,12 +364,10 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
 
     fun copy(items: List<FileItem>) {
         _clipboard.value = Clipboard(items, move = false)
-        notify(Notice(UiText.Plural(R.plurals.ready_to_paste_copy, items.size)))
     }
 
     fun cut(items: List<FileItem>) {
         _clipboard.value = Clipboard(items, move = true)
-        notify(Notice(UiText.Plural(R.plurals.ready_to_paste_move, items.size)))
     }
 
     fun clearClipboard() {
@@ -404,11 +400,13 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         _conflict.value?.answer?.complete(Resolution(ConflictChoice.Skip, forAll = true))
     }
 
-    private val _notices = Channel<Notice>(Channel.BUFFERED)
-    val notices: Flow<Notice> = _notices.receiveAsFlow()
+    // Only what went wrong is said. What went right is in front of the owner already: the file in
+    // its new folder, the star on the favourite, the bar waiting to paste.
+    private val _problems = Channel<UiText>(Channel.BUFFERED)
+    val problems: Flow<UiText> = _problems.receiveAsFlow()
 
-    private fun notify(notice: Notice) {
-        _notices.trySend(notice)
+    private fun report(problem: UiText) {
+        _problems.trySend(problem)
     }
 
     /** Pastes the clipboard into [destination]: a folder on the phone, or a document folder. */
@@ -468,13 +466,13 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         if (parent.startsWith("content://")) {
             when (val r = c.documents.createFolder(parent.toUri(), name)) {
                 is FileResult.Ok -> changes.update { it + 1 }
-                is FileResult.Err -> notify(Notice(UiText.Failure(r.error)))
+                is FileResult.Err -> report(UiText.Failure(r.error))
             }
             return@launch
         }
         when (val r = c.operations.createFolder(parent, name)) {
             is FileResult.Ok -> then(r.value)
-            is FileResult.Err -> notify(Notice(UiText.Failure(r.error)))
+            is FileResult.Err -> report(UiText.Failure(r.error))
         }
     }
 
@@ -487,22 +485,15 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         } else {
             c.operations.rename(item.path, name)
         }
-        if (result is FileResult.Err) notify(Notice(UiText.Failure(result.error)))
+        if (result is FileResult.Err) report(UiText.Failure(result.error))
     }
 
-    /** Puts [items] in the trash, with a way to take them back out at once. */
+    /** Puts [items] in the trash, where they can be restored from until it empties itself. */
     fun moveToTrash(items: List<FileItem>) {
         val cancel = CancelSignal()
-        runOperation(OperationKind.Trash, cancel, c.operations.moveToTrash(items.map { it.path }, cancel)) { report ->
+        runOperation(OperationKind.Trash, cancel, c.operations.moveToTrash(items.map { it.path }, cancel)) {
             refreshTrash()
-            if (report.done.isEmpty()) return@runOperation null
-            NoticeAction(R.string.undo) { undoTrash(report.done) }
         }
-    }
-
-    private fun undoTrash(storedPaths: List<String>) = viewModelScope.launch(Dispatchers.IO) {
-        val entries = c.trash.list().filter { it.storedPath in storedPaths }
-        withContext(Dispatchers.Main) { restore(entries) }
     }
 
     /** Deletes for good, after the owner has confirmed that it cannot be undone. */
@@ -532,7 +523,6 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         if (entries.isEmpty()) return
         runOperation(OperationKind.Restore, CancelSignal(), c.operations.restore(entries, resolver)) {
             refreshTrash()
-            null
         }
     }
 
@@ -540,7 +530,6 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         if (entries.isEmpty()) return
         runOperation(OperationKind.EmptyTrash, CancelSignal(), c.operations.deleteFromTrash(entries)) {
             refreshTrash()
-            null
         }
     }
 
@@ -565,12 +554,12 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Runs one of the engine's operations, showing its progress and, at the end, what became of it. */
+    /** Runs one of the engine's operations, showing its progress and, at the end, what went wrong. */
     private fun runOperation(
         kind: OperationKind,
         cancel: CancelSignal,
         events: Flow<OperationEvent>,
-        after: (OperationReport) -> NoticeAction? = { null },
+        after: () -> Unit = {},
     ) = launchOperation(kind, cancel, after) {
         var report = OperationReport()
         events.collect { event ->
@@ -585,11 +574,11 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
     private fun launchOperation(
         kind: OperationKind,
         cancel: CancelSignal = CancelSignal(),
-        after: (OperationReport) -> NoticeAction? = { null },
+        after: () -> Unit = {},
         work: suspend (CancelSignal) -> OperationReport,
     ) {
         if (_operation.value != null) {
-            notify(Notice(UiText.Res(R.string.busy)))
+            report(UiText.Res(R.string.busy))
             return
         }
         _operation.value = RunningOperation(kind, null, cancel)
@@ -604,8 +593,8 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
                 _operation.value = null
             }
             changes.update { it + 1 }
-            val action = withContext(Dispatchers.Main) { after(report) }
-            notify(Notice(describe(kind, report), action))
+            withContext(Dispatchers.Main) { after() }
+            problemOf(report)?.let(::report)
             if (report.done.isNotEmpty()) refreshIndex()
         }
     }
@@ -660,7 +649,7 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
             // file is removed, and the owner is told what did not complete.
             val recovery = c.journal.recover()
             recovery.interrupted.firstOrNull()?.let { op ->
-                notify(Notice(UiText.Plural(R.plurals.interrupted_operation, op.items, listOf(op.items))))
+                report(UiText.Plural(R.plurals.interrupted_operation, op.items, listOf(op.items)))
             }
             // Read from the store itself: at this point the state above may still hold the
             // default of 30 days, and someone who chose to keep the trash until they empty it
@@ -669,24 +658,16 @@ class FilesViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    // --- Words for what happened ------------------------------------------------------------------
+    // --- Words for what went wrong ---------------------------------------------------------------
 
-    private fun describe(kind: OperationKind, report: OperationReport): UiText {
-        val failure = report.failures.firstOrNull()
+    /** Nothing when everything went through, or when the owner stopped it or skipped by choice. */
+    private fun problemOf(report: OperationReport): UiText? {
+        val failure = report.failures.firstOrNull() ?: return null
         val done = report.done.size
-        return when {
-            failure != null && done == 0 -> UiText.Failure(failure, report.failures.size - 1)
-            failure != null -> UiText.Plural(R.plurals.partly_done, report.failures.size, listOf(done, report.failures.size))
-            report.cancelled -> UiText.Plural(R.plurals.stopped_after, done)
-            else -> when (kind) {
-                OperationKind.Copy -> UiText.Plural(R.plurals.copied, done)
-                OperationKind.Move -> UiText.Plural(R.plurals.moved, done)
-                OperationKind.Trash -> UiText.Plural(R.plurals.trashed, done)
-                OperationKind.Delete -> UiText.Plural(R.plurals.deleted_forever, done)
-                OperationKind.Restore -> UiText.Plural(R.plurals.restored, done)
-                OperationKind.EmptyTrash -> UiText.Plural(R.plurals.deleted_forever, done)
-                OperationKind.Extract -> UiText.Res(R.string.extracted)
-            }.takeIf { done > 0 || report.skipped == 0 } ?: UiText.Plural(R.plurals.skipped, report.skipped)
+        return if (done == 0) {
+            UiText.Failure(failure, report.failures.size - 1)
+        } else {
+            UiText.Plural(R.plurals.partly_done, report.failures.size, listOf(done, report.failures.size))
         }
     }
 

@@ -46,7 +46,6 @@ import com.seca.core.design.secaPaletteOf
 import com.seca.core.files.engine.ContentHasher
 import com.seca.core.suite.LanguageSection
 import com.seca.core.suite.SuiteNamesSection
-import com.seca.core.suite.SuiteOrderSection
 import com.seca.files.FilesViewModel
 import com.seca.files.R
 import com.seca.files.data.FilesSettings
@@ -203,7 +202,6 @@ private fun Appearance(vm: FilesViewModel, settings: FilesSettings, paletteName:
         SecaPaletteSection(palette, dynamic, { vm.setPalette(it) })
     }
     SecaHint(stringResource(if (shared) R.string.colors_shared_hint else R.string.colors_local_hint))
-    SuiteOrderSection()
     SuiteNamesSection()
 }
 

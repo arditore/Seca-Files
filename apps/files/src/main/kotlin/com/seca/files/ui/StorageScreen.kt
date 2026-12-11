@@ -22,7 +22,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -69,17 +68,17 @@ private class Part(val label: String, val bytes: Long, val color: Color, val rin
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun StorageScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
+fun StorageScreen(vm: FilesViewModel, onOpenItem: (FileItem, List<FileItem>) -> Unit) {
     val context = LocalContext.current
+    val dialogs = LocalDialogs.current
     val breakdowns by vm.storage.collectAsState()
     LaunchedEffect(Unit) { vm.refreshIndex(maxAgeMillis = 60_000) }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
-        snackbarHost = { FilesSnackbarHost(snackbar) },
         topBar = {
             SecaTopBar(title = stringResource(R.string.storage_analysis), onBack = vm::back)
         },
-        bottomBar = { OperationHost(vm) },
+        bottomBar = { BottomBars { OperationHost(vm) } },
     ) { padding ->
         Box(
             Modifier
@@ -112,7 +111,7 @@ fun StorageScreen(vm: FilesViewModel, snackbar: SnackbarHostState, onOpenItem: (
                 // What this app cannot measure, the phone can: apps, their data, the system.
                 item(key = "system") {
                     OutlinedButton(
-                        onClick = { openStorageSettings(context) },
+                        onClick = { openStorageSettings(context, dialogs::report) },
                         modifier = Modifier.padding(horizontal = 32.dp),
                     ) { Text(stringResource(R.string.system_storage)) }
                 }
@@ -302,17 +301,12 @@ private fun MeterRow(name: String, place: String, bytes: Long, largest: Long) {
             maxLines = 1,
             overflow = TextOverflow.StartEllipsis,
         )
-        Canvas(
-            Modifier
+        UsageMeter(
+            fraction = if (largest > 0) bytes.toFloat() / largest else 0f,
+            modifier = Modifier
                 .padding(top = 8.dp)
-                .fillMaxWidth()
                 .height(8.dp),
-        ) {
-            val radius = CornerRadius(size.height / 2, size.height / 2)
-            drawRoundRect(color = colors.primaryContainer, cornerRadius = radius)
-            val fraction = if (largest > 0) bytes.toFloat() / largest else 0f
-            drawRoundRect(color = colors.primary, size = Size(size.width * fraction, size.height), cornerRadius = radius)
-        }
+        )
     }
 }
 

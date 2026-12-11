@@ -68,7 +68,7 @@
     <string name="colors_local_hint">Seca Contacts is not installed, so these colors are kept for Seca Files alone.</string>
     <string name="colors_shared_hint">Shared with the other Seca apps: a change here shows in all of them.</string>
     <string name="confirm_trash">Ask before moving to the trash</string>
-    <string name="confirm_trash_hint">Otherwise it happens at once, with a way to undo</string>
+    <string name="confirm_trash_hint">Otherwise it goes straight to the trash, which can give it back</string>
     <string name="conflict_folder_message">A folder with this name is already there.</string>
     <string name="conflict_for_all">Do the same for every conflict</string>
     <string name="conflict_keep_both">Keep both</string>
@@ -77,10 +77,6 @@
     <string name="conflict_replace">Replace</string>
     <string name="conflict_skip">Skip</string>
     <string name="conflict_title">“%1$s” already exists</string>
-    <plurals name="copied">
-        <item quantity="one">%d item copied</item>
-        <item quantity="other">%d items copied</item>
-    </plurals>
     <plurals name="copies_of">
         <item quantity="one">%1$d copy · %2$s each</item>
         <item quantity="other">%1$d copies · %2$s each</item>
@@ -101,10 +97,6 @@
         <item quantity="other">Delete %d items forever?</item>
     </plurals>
     <string name="delete_forever_one">Delete “%1$s” forever?</string>
-    <plurals name="deleted_forever">
-        <item quantity="one">%d item deleted forever</item>
-        <item quantity="other">%d items deleted forever</item>
-    </plurals>
     <string name="deleted_on">Deleted %1$s · %2$s</string>
     <string name="descending">Descending</string>
     <string name="detail_contents">Contents</string>
@@ -155,11 +147,8 @@
     <string name="error_unsupported">“%1$s” is in a format Seca Files cannot read.</string>
     <string name="extract">Extract</string>
     <string name="extract_here">Extract here</string>
-    <string name="extracted">Extracted to a new folder</string>
     <string name="favorite">Favorite</string>
-    <string name="favorite_added">“%1$s” added to favorites</string>
     <string name="favorite_missing">No longer there</string>
-    <string name="favorite_removed">“%1$s” removed from favorites</string>
     <string name="favorites">Favorites</string>
     <string name="find_duplicates">Find duplicates</string>
     <string name="folders_first">Folders first</string>
@@ -202,10 +191,6 @@
     <string name="more_options">More options</string>
     <string name="move_here">Move here</string>
     <string name="move_to_trash">Move to trash</string>
-    <plurals name="moved">
-        <item quantity="one">%d item moved</item>
-        <item quantity="other">%d items moved</item>
-    </plurals>
     <string name="new_folder">New folder</string>
     <string name="no_app_to_open">No app on this phone can open this file</string>
     <string name="no_duplicates">No duplicates</string>
@@ -254,21 +239,9 @@
     <string name="privacy_thumbnails">Thumbnails are made in memory and never written to the storage</string>
     <string name="progress_of">%1$s of %2$s</string>
     <string name="protection">Protection</string>
-    <plurals name="ready_to_paste_copy">
-        <item quantity="one">%d item ready to paste: open a folder</item>
-        <item quantity="other">%d items ready to paste: open a folder</item>
-    </plurals>
-    <plurals name="ready_to_paste_move">
-        <item quantity="one">%d item ready to move: open a folder</item>
-        <item quantity="other">%d items ready to move: open a folder</item>
-    </plurals>
     <string name="recent_searches">Recent searches</string>
     <string name="rename">Rename</string>
     <string name="restore">Restore</string>
-    <plurals name="restored">
-        <item quantity="one">%d item restored</item>
-        <item quantity="other">%d items restored</item>
-    </plurals>
     <string name="search">Search</string>
     <string name="search_again">Search again</string>
     <string name="search_files">Search files</string>
@@ -280,7 +253,7 @@
     <string name="secure_erase_hint">Deleting a file frees its space; it does not overwrite it. On flash storage no app can promise that a deleted file is beyond recovery.</string>
     <string name="settings">Settings</string>
     <string name="settings_about_hint">Version, licence</string>
-    <string name="settings_appearance_hint">Theme, palette, order</string>
+    <string name="settings_appearance_hint">Theme, palette, app names</string>
     <string name="settings_display_hint">Grid, hidden files, order</string>
     <string name="settings_privacy_hint">What stays on this phone, permissions</string>
     <string name="settings_protection_hint">App lock, private screen</string>
@@ -291,10 +264,6 @@
     <string name="show_hidden">Show hidden files</string>
     <string name="show_hidden_hint">Files and folders whose name starts with a dot</string>
     <string name="show_list">Show as a list</string>
-    <plurals name="skipped">
-        <item quantity="one">%d item skipped</item>
-        <item quantity="other">%d items skipped</item>
-    </plurals>
     <string name="slide_number">Slide %1$d</string>
     <string name="sort_by">Sort by</string>
     <string name="sort_date">Date</string>
@@ -303,10 +272,6 @@
     <string name="sort_size">Size</string>
     <string name="sort_type">Type</string>
     <string name="stop">Stop</string>
-    <plurals name="stopped_after">
-        <item quantity="one">Stopped after %d item</item>
-        <item quantity="other">Stopped after %d items</item>
-    </plurals>
     <string name="storage">Storage</string>
     <string name="storage_analysis">Storage analysis</string>
     <string name="storage_analysis_hint">What takes up the space</string>
@@ -342,12 +307,7 @@
         <item quantity="other">Files are deleted forever after %d days.</item>
     </plurals>
     <string name="trash_rule_forever">Files stay until you empty the trash.</string>
-    <plurals name="trashed">
-        <item quantity="one">%d item moved to the trash</item>
-        <item quantity="other">%d items moved to the trash</item>
-    </plurals>
     <string name="try_again">Try again</string>
-    <string name="undo">Undo</string>
     <string name="unfavorite">Remove from favorites</string>
     <string name="used_of">%1$s used of %2$s</string>
     <string name="used_of_total">used of %1$s</string>

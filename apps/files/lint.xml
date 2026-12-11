@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- core:suite's scheduled backup can post a notification, and Seca Files does not hold the
+         permission for it. Nothing in this app reaches that code: the backup section is not shown,
+         and its receiver is declared only by the apps that schedule backups. Only that usage is
+         ignored; a notification posted from this app's own code would still be reported. -->
+    <issue id="NotificationPermission">
+        <ignore regexp="com\.seca\.core\.suite\.AutoBackupSchedule" />
+    </issue>
+</lint>

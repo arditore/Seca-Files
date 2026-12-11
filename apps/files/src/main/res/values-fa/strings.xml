@@ -68,7 +68,7 @@
     <string name="colors_local_hint">Seca Contacts نصب نیست، پس این رنگ‌ها فقط برای Seca Files هستند.</string>
     <string name="colors_shared_hint">با برنامه‌های دیگر Seca مشترک است: تغییر در اینجا در همه آن‌ها دیده می‌شود.</string>
     <string name="confirm_trash">پیش از انداختن در سطل زباله بپرس</string>
-    <string name="confirm_trash_hint">وگرنه فوراً انجام می‌شود، با امکان واگرد</string>
+    <string name="confirm_trash_hint">وگرنه مستقیماً به سطل زباله می‌رود و از آنجا قابل بازگردانی است</string>
     <string name="conflict_folder_message">پوشه‌ای با این نام همین‌جا هست.</string>
     <string name="conflict_for_all">برای همه تداخل‌ها همین کار را بکن</string>
     <string name="conflict_keep_both">نگه داشتن هر دو</string>
@@ -77,10 +77,6 @@
     <string name="conflict_replace">جایگزینی</string>
     <string name="conflict_skip">رد کردن</string>
     <string name="conflict_title">«%1$s» از قبل وجود دارد</string>
-    <plurals name="copied">
-        <item quantity="one">%d مورد کپی شد</item>
-        <item quantity="other">%d مورد کپی شد</item>
-    </plurals>
     <plurals name="copies_of">
         <item quantity="one">%1$d نسخه · هر کدام %2$s</item>
         <item quantity="other">%1$d نسخه · هر کدام %2$s</item>
@@ -101,10 +97,6 @@
         <item quantity="other">%d مورد برای همیشه حذف شود؟</item>
     </plurals>
     <string name="delete_forever_one">«%1$s» برای همیشه حذف شود؟</string>
-    <plurals name="deleted_forever">
-        <item quantity="one">%d مورد برای همیشه حذف شد</item>
-        <item quantity="other">%d مورد برای همیشه حذف شد</item>
-    </plurals>
     <string name="deleted_on">حذف‌شده: %1$s · %2$s</string>
     <string name="descending">نزولی</string>
     <string name="detail_contents">محتوا</string>
@@ -155,11 +147,8 @@
     <string name="error_unsupported">«%1$s» قالبی دارد که Seca Files نمی‌تواند بخواند.</string>
     <string name="extract">استخراج</string>
     <string name="extract_here">استخراج در اینجا</string>
-    <string name="extracted">در پوشه‌ای تازه استخراج شد</string>
     <string name="favorite">علاقه‌مندی</string>
-    <string name="favorite_added">«%1$s» به علاقه‌مندی‌ها افزوده شد</string>
     <string name="favorite_missing">دیگر وجود ندارد</string>
-    <string name="favorite_removed">«%1$s» از علاقه‌مندی‌ها برداشته شد</string>
     <string name="favorites">علاقه‌مندی‌ها</string>
     <string name="find_duplicates">یافتن تکراری‌ها</string>
     <string name="folders_first">اول پوشه‌ها</string>
@@ -202,10 +191,6 @@
     <string name="more_options">گزینه‌های بیشتر</string>
     <string name="move_here">انتقال به اینجا</string>
     <string name="move_to_trash">انداختن در سطل زباله</string>
-    <plurals name="moved">
-        <item quantity="one">%d مورد منتقل شد</item>
-        <item quantity="other">%d مورد منتقل شد</item>
-    </plurals>
     <string name="new_folder">پوشه تازه</string>
     <string name="no_app_to_open">هیچ برنامه‌ای روی این گوشی نمی‌تواند این فایل را باز کند</string>
     <string name="no_duplicates">تکراری نیست</string>
@@ -254,21 +239,9 @@
     <string name="privacy_thumbnails">تصاویر کوچک در حافظه موقت ساخته می‌شوند و هرگز روی حافظه نوشته نمی‌شوند</string>
     <string name="progress_of">%1$s از %2$s</string>
     <string name="protection">محافظت</string>
-    <plurals name="ready_to_paste_copy">
-        <item quantity="one">%d مورد آماده چسباندن: پوشه‌ای را باز کنید</item>
-        <item quantity="other">%d مورد آماده چسباندن: پوشه‌ای را باز کنید</item>
-    </plurals>
-    <plurals name="ready_to_paste_move">
-        <item quantity="one">%d مورد آماده انتقال: پوشه‌ای را باز کنید</item>
-        <item quantity="other">%d مورد آماده انتقال: پوشه‌ای را باز کنید</item>
-    </plurals>
     <string name="recent_searches">جستجوهای اخیر</string>
     <string name="rename">تغییر نام</string>
     <string name="restore">بازگردانی</string>
-    <plurals name="restored">
-        <item quantity="one">%d مورد بازگردانده شد</item>
-        <item quantity="other">%d مورد بازگردانده شد</item>
-    </plurals>
     <string name="search">جستجو</string>
     <string name="search_again">جستجوی دوباره</string>
     <string name="search_files">جستجوی فایل‌ها</string>
@@ -280,7 +253,7 @@
     <string name="secure_erase_hint">حذف یک فایل فضایش را آزاد می‌کند اما رویش نمی‌نویسد. روی حافظه فلش هیچ برنامه‌ای نمی‌تواند تضمین کند که فایل حذف‌شده قابل بازیابی نیست.</string>
     <string name="settings">تنظیمات</string>
     <string name="settings_about_hint">نسخه، مجوز</string>
-    <string name="settings_appearance_hint">پوسته، رنگ‌بندی، ترتیب</string>
+    <string name="settings_appearance_hint">پوسته، رنگ‌بندی، نام برنامه‌ها</string>
     <string name="settings_display_hint">شبکه، فایل‌های پنهان، ترتیب</string>
     <string name="settings_privacy_hint">آنچه روی گوشی می‌ماند، مجوزها</string>
     <string name="settings_protection_hint">قفل برنامه، صفحه خصوصی</string>
@@ -291,10 +264,6 @@
     <string name="show_hidden">نمایش فایل‌های پنهان</string>
     <string name="show_hidden_hint">فایل‌ها و پوشه‌هایی که نامشان با نقطه شروع می‌شود</string>
     <string name="show_list">نمایش فهرستی</string>
-    <plurals name="skipped">
-        <item quantity="one">%d مورد رد شد</item>
-        <item quantity="other">%d مورد رد شد</item>
-    </plurals>
     <string name="slide_number">اسلاید %1$d</string>
     <string name="sort_by">مرتب‌سازی بر اساس</string>
     <string name="sort_date">تاریخ</string>
@@ -303,10 +272,6 @@
     <string name="sort_size">اندازه</string>
     <string name="sort_type">نوع</string>
     <string name="stop">توقف</string>
-    <plurals name="stopped_after">
-        <item quantity="one">پس از %d مورد متوقف شد</item>
-        <item quantity="other">پس از %d مورد متوقف شد</item>
-    </plurals>
     <string name="storage">حافظه</string>
     <string name="storage_analysis">تحلیل حافظه</string>
     <string name="storage_analysis_hint">چه چیزی فضا را گرفته است</string>
@@ -342,12 +307,7 @@
         <item quantity="other">فایل‌ها پس از %d روز برای همیشه حذف می‌شوند.</item>
     </plurals>
     <string name="trash_rule_forever">فایل‌ها تا وقتی سطل زباله را خالی کنید می‌مانند.</string>
-    <plurals name="trashed">
-        <item quantity="one">%d مورد در سطل زباله انداخته شد</item>
-        <item quantity="other">%d مورد در سطل زباله انداخته شد</item>
-    </plurals>
     <string name="try_again">تلاش دوباره</string>
-    <string name="undo">واگرد</string>
     <string name="unfavorite">برداشتن از علاقه‌مندی‌ها</string>
     <string name="used_of">%1$s از %2$s استفاده‌شده</string>
     <string name="used_of_total">استفاده‌شده از %1$s</string>

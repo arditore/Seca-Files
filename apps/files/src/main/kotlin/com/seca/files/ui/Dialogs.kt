@@ -61,6 +61,7 @@ import com.seca.core.files.ops.Resolution
 import com.seca.files.PendingConflict
 import com.seca.files.R
 import com.seca.files.RunningOperation
+import com.seca.files.UiText
 import com.seca.files.container
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -128,6 +129,22 @@ fun DeleteDialog(count: Int, name: String?, forever: Boolean, onConfirm: () -> U
         dismissLabel = stringResource(R.string.cancel),
         icon = if (forever) FilesIcons.DeleteForever else SecaIcons.Delete,
         destructive = forever,
+    )
+}
+
+/**
+ * What did not go through, and why, in one sentence. The only thing the app says after the fact:
+ * what worked is already on the screen.
+ */
+@Composable
+fun ProblemDialog(problem: UiText, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    SecaDialog(
+        onDismiss = onDismiss,
+        title = context.resolve(problem),
+        confirmLabel = stringResource(R.string.close),
+        onConfirm = onDismiss,
+        icon = FilesIcons.Warning,
     )
 }
 

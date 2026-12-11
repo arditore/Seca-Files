@@ -31,7 +31,6 @@
         <package android:name="com.seca.contacts" />
         <package android:name="com.seca.phone" />
         <package android:name="com.seca.messages" />
-        <package android:name="com.seca.files" />
     </queries>
 
 </manifest>

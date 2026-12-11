@@ -130,7 +130,7 @@ by `com.seca.permission.BACKUP` (`SuiteOrderSync`), which iterates `SecaAppIdent
 |---|---|---|
 | Separate repository or monorepo? | **Separate repository**, [arditore/Seca-Files](https://github.com/arditore/Seca-Files): `apps/files`, `core/files`, `rust/file_engine`, plus a copy of `core/model`, `core/design`, `core/suite` and `build-logic` | Files ships on its own schedule without touching the suite repository. The copies are compared with Seca on every sync, as [docs/shared-modules.md](../shared-modules.md) explains, so they do not drift |
 | Identity | New `SecaAppIdentity.Files` (`com.seca.files`), hue step **−34°** | Sits next to Contacts on the other side of the family arc; +102° would land Dusk on mustard |
-| Suite bar | Files joins the bar of all four apps | `core/suite`'s manifest gains `<queries>` for `com.seca.files`; each app's `openSibling` learns the fourth app |
+| Suite bar | **None in Files**, and Files is not added to the others' bar | The bar links the communication apps (Contacts, Phone, Messages); a file manager is not one of them |
 | Theme preferences | Read and written through `SharedProfilesClient`, as Phone and Messages do; **local fallback** when Seca Contacts is absent | One setting for the whole suite, and Files still works on its own |
 | Navigation | The suite's own pattern (sealed screens + back stack + `AnimatedContent`) | Same transitions, same back behaviour as the siblings |
 | DI | Constructor injection from one `FilesContainer` owned by the `Application` | The suite uses no DI framework; Hilt would add an annotation processor for a handful of objects |

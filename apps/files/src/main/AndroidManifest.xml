@@ -30,11 +30,9 @@
         android:protectionLevel="signature" />
     <uses-permission android:name="com.seca.permission.READ_PROFILES" />
 
-    <!-- The bar along the bottom opens the other Seca apps, or the phone's own until they are installed. -->
     <queries>
+        <!-- Seca Contacts, where the shared palette is read from when it is installed. -->
         <package android:name="com.seca.contacts" />
-        <package android:name="com.seca.phone" />
-        <package android:name="com.seca.messages" />
         <!-- "Open with": which apps can open a file is asked of the system when the owner opens one. -->
         <intent>
             <action android:name="android.intent.action.VIEW" />

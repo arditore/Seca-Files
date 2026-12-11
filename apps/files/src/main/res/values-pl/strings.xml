@@ -74,7 +74,7 @@
     <string name="colors_local_hint">Seca Contacts nie jest zainstalowana, więc te kolory dotyczą tylko Seca Files.</string>
     <string name="colors_shared_hint">Wspólne z innymi aplikacjami Seca: zmianę tutaj widać we wszystkich.</string>
     <string name="confirm_trash">Pytaj przed przeniesieniem do kosza</string>
-    <string name="confirm_trash_hint">W przeciwnym razie dzieje się to od razu, z możliwością cofnięcia</string>
+    <string name="confirm_trash_hint">W przeciwnym razie trafia od razu do kosza, skąd można je przywrócić</string>
     <string name="conflict_folder_message">Folder o tej nazwie już tu jest.</string>
     <string name="conflict_for_all">Zrób to samo przy każdym konflikcie</string>
     <string name="conflict_keep_both">Zachowaj oba</string>
@@ -83,12 +83,6 @@
     <string name="conflict_replace">Zastąp</string>
     <string name="conflict_skip">Pomiń</string>
     <string name="conflict_title">„%1$s” już istnieje</string>
-    <plurals name="copied">
-        <item quantity="one">Skopiowano %d element</item>
-        <item quantity="few">Skopiowano %d elementy</item>
-        <item quantity="many">Skopiowano %d elementów</item>
-        <item quantity="other">Skopiowano %d elementów</item>
-    </plurals>
     <plurals name="copies_of">
         <item quantity="one">%1$d kopia · po %2$s</item>
         <item quantity="few">%1$d kopie · po %2$s</item>
@@ -115,12 +109,6 @@
         <item quantity="other">Usunąć %d elementów na zawsze?</item>
     </plurals>
     <string name="delete_forever_one">Usunąć „%1$s” na zawsze?</string>
-    <plurals name="deleted_forever">
-        <item quantity="one">Usunięto na zawsze %d element</item>
-        <item quantity="few">Usunięto na zawsze %d elementy</item>
-        <item quantity="many">Usunięto na zawsze %d elementów</item>
-        <item quantity="other">Usunięto na zawsze %d elementów</item>
-    </plurals>
     <string name="deleted_on">Usunięto: %1$s · %2$s</string>
     <string name="descending">Malejąco</string>
     <string name="detail_contents">Zawartość</string>
@@ -173,11 +161,8 @@
     <string name="error_unsupported">„%1$s” ma format, którego Seca Files nie potrafi odczytać.</string>
     <string name="extract">Rozpakuj</string>
     <string name="extract_here">Rozpakuj tutaj</string>
-    <string name="extracted">Rozpakowano do nowego folderu</string>
     <string name="favorite">Ulubione</string>
-    <string name="favorite_added">Dodano „%1$s” do ulubionych</string>
     <string name="favorite_missing">Już nie istnieje</string>
-    <string name="favorite_removed">Usunięto „%1$s” z ulubionych</string>
     <string name="favorites">Ulubione</string>
     <string name="find_duplicates">Znajdź duplikaty</string>
     <string name="folders_first">Najpierw foldery</string>
@@ -230,12 +215,6 @@
     <string name="more_options">Więcej opcji</string>
     <string name="move_here">Przenieś tutaj</string>
     <string name="move_to_trash">Przenieś do kosza</string>
-    <plurals name="moved">
-        <item quantity="one">Przeniesiono %d element</item>
-        <item quantity="few">Przeniesiono %d elementy</item>
-        <item quantity="many">Przeniesiono %d elementów</item>
-        <item quantity="other">Przeniesiono %d elementów</item>
-    </plurals>
     <string name="new_folder">Nowy folder</string>
     <string name="no_app_to_open">Żadna aplikacja w tym telefonie nie otworzy tego pliku</string>
     <string name="no_duplicates">Brak duplikatów</string>
@@ -286,27 +265,9 @@
     <string name="privacy_thumbnails">Miniatury powstają w pamięci operacyjnej i nigdy nie są zapisywane</string>
     <string name="progress_of">%1$s z %2$s</string>
     <string name="protection">Ochrona</string>
-    <plurals name="ready_to_paste_copy">
-        <item quantity="one">%d element gotowy do wklejenia: otwórz folder</item>
-        <item quantity="few">%d elementy gotowe do wklejenia: otwórz folder</item>
-        <item quantity="many">%d elementów gotowych do wklejenia: otwórz folder</item>
-        <item quantity="other">%d elementów gotowych do wklejenia: otwórz folder</item>
-    </plurals>
-    <plurals name="ready_to_paste_move">
-        <item quantity="one">%d element gotowy do przeniesienia: otwórz folder</item>
-        <item quantity="few">%d elementy gotowe do przeniesienia: otwórz folder</item>
-        <item quantity="many">%d elementów gotowych do przeniesienia: otwórz folder</item>
-        <item quantity="other">%d elementów gotowych do przeniesienia: otwórz folder</item>
-    </plurals>
     <string name="recent_searches">Ostatnie wyszukiwania</string>
     <string name="rename">Zmień nazwę</string>
     <string name="restore">Przywróć</string>
-    <plurals name="restored">
-        <item quantity="one">Przywrócono %d element</item>
-        <item quantity="few">Przywrócono %d elementy</item>
-        <item quantity="many">Przywrócono %d elementów</item>
-        <item quantity="other">Przywrócono %d elementów</item>
-    </plurals>
     <string name="search">Szukaj</string>
     <string name="search_again">Szukaj ponownie</string>
     <string name="search_files">Szukaj plików</string>
@@ -318,7 +279,7 @@
     <string name="secure_erase_hint">Usunięcie pliku zwalnia miejsce, ale go nie nadpisuje. W pamięci flash żadna aplikacja nie zagwarantuje, że usuniętego pliku nie da się odzyskać.</string>
     <string name="settings">Ustawienia</string>
     <string name="settings_about_hint">Wersja, licencja</string>
-    <string name="settings_appearance_hint">Motyw, paleta, kolejność</string>
+    <string name="settings_appearance_hint">Motyw, paleta, nazwy aplikacji</string>
     <string name="settings_display_hint">Siatka, pliki ukryte, sortowanie</string>
     <string name="settings_privacy_hint">Co zostaje w telefonie, uprawnienia</string>
     <string name="settings_protection_hint">Blokada, prywatny ekran</string>
@@ -329,12 +290,6 @@
     <string name="show_hidden">Pokaż pliki ukryte</string>
     <string name="show_hidden_hint">Pliki i foldery, których nazwa zaczyna się od kropki</string>
     <string name="show_list">Pokaż jako listę</string>
-    <plurals name="skipped">
-        <item quantity="one">Pominięto %d element</item>
-        <item quantity="few">Pominięto %d elementy</item>
-        <item quantity="many">Pominięto %d elementów</item>
-        <item quantity="other">Pominięto %d elementów</item>
-    </plurals>
     <string name="slide_number">Slajd %1$d</string>
     <string name="sort_by">Sortuj według</string>
     <string name="sort_date">Data</string>
@@ -343,12 +298,6 @@
     <string name="sort_size">Rozmiar</string>
     <string name="sort_type">Typ</string>
     <string name="stop">Zatrzymaj</string>
-    <plurals name="stopped_after">
-        <item quantity="one">Zatrzymano po %d elemencie</item>
-        <item quantity="few">Zatrzymano po %d elementach</item>
-        <item quantity="many">Zatrzymano po %d elementach</item>
-        <item quantity="other">Zatrzymano po %d elementach</item>
-    </plurals>
     <string name="storage">Pamięć</string>
     <string name="storage_analysis">Analiza pamięci</string>
     <string name="storage_analysis_hint">Co zajmuje miejsce</string>
@@ -388,14 +337,7 @@
         <item quantity="other">Pliki są usuwane na zawsze po %d dniach.</item>
     </plurals>
     <string name="trash_rule_forever">Pliki zostają, dopóki nie opróżnisz kosza.</string>
-    <plurals name="trashed">
-        <item quantity="one">Przeniesiono do kosza %d element</item>
-        <item quantity="few">Przeniesiono do kosza %d elementy</item>
-        <item quantity="many">Przeniesiono do kosza %d elementów</item>
-        <item quantity="other">Przeniesiono do kosza %d elementów</item>
-    </plurals>
     <string name="try_again">Spróbuj ponownie</string>
-    <string name="undo">Cofnij</string>
     <string name="unfavorite">Usuń z ulubionych</string>
     <string name="used_of">Zajęte %1$s z %2$s</string>
     <string name="used_of_total">zajęte z %1$s</string>
