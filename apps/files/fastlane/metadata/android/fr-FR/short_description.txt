@@ -1,0 +1,1 @@
+Gestionnaire de fichiers privé : corbeille, recherche, aperçus, sans Internet

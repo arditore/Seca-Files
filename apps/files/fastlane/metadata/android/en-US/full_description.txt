@@ -1,0 +1,44 @@
+A file manager that cannot send your files anywhere.
+
+Seca Files has no Internet permission at all, so nothing on your storage can leave the phone through it. No account, no ads, no trackers, nothing from Google.
+
+The fourth app of the Seca suite, next to Seca Contacts, Seca Phone and Seca Messages, with the same Material 3 Expressive design. Android 12 or newer, with or without Google, at its best on GrapheneOS. In English, French, Spanish, Polish, German, Turkish, Simplified Chinese and Persian.
+
+<b>All your files</b>
+<ul>
+<li>The phone's storage, a memory card or a USB stick, with a path bar you can tap back through.</li>
+<li>Folders shared by other apps, a cloud app or a network share, open through Android's own picker.</li>
+<li>Copy, move, rename and new folder, with progress and a stop button. When a name is taken, you choose: replace, keep both, skip or merge.</li>
+<li>A copy keeps a temporary name until it is complete, so a copy cut short never looks whole.</li>
+</ul>
+
+<b>A real trash</b>
+<ul>
+<li>What you delete waits in the trash, ready to go back where it was, until the trash empties itself after the number of days you choose.</li>
+</ul>
+
+<b>Find and tidy up</b>
+<ul>
+<li>Search by name across every volume, accents and case ignored.</li>
+<li>Categories: images, videos, audio, documents, archives, APKs, downloads, large files and recent files.</li>
+<li>Storage analysis by kind, by folder and by file.</li>
+<li>Duplicates found by their content, hashed with BLAKE3.</li>
+<li>Favourites for the folders you keep going back to.</li>
+</ul>
+
+<b>Previews</b>
+<ul>
+<li>Images, PDF, audio, video and text.</li>
+<li>Office and OpenDocument files, shown as their text, slides and tables.</li>
+<li>ZIP and TAR archives, with extraction.</li>
+<li>APKs: version, permissions, then Android's own installer, which asks you again.</li>
+</ul>
+
+<b>Permissions</b>
+<ul>
+<li>All files access: what any file manager needs since Android 11 to list, copy and keep a trash. Without it, the app still opens the folders you lend it.</li>
+<li>Install apps: only when you tap Install on an APK.</li>
+<li>Fingerprint or face: only when you turn the app lock on.</li>
+</ul>
+
+No ads, no trackers, no account. Open source.

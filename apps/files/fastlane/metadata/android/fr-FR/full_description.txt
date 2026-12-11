@@ -1,0 +1,44 @@
+Un gestionnaire de fichiers qui ne peut envoyer vos fichiers nulle part.
+
+Seca Files n'a aucune permission Internet : rien de ce qui est sur votre stockage ne peut quitter le téléphone par lui. Pas de compte, pas de publicité, pas de pisteur, rien de Google.
+
+La quatrième application de la suite Seca, avec Seca Contacts, Seca Téléphone et Seca Messages, dans le même design Material 3 Expressive. Android 12 ou plus récent, avec ou sans Google, à son meilleur sur GrapheneOS. En français, anglais, espagnol, polonais, allemand, turc, chinois simplifié et persan.
+
+<b>Tous vos fichiers</b>
+<ul>
+<li>Le stockage du téléphone, une carte mémoire ou une clé USB, avec une barre de chemin pour revenir en arrière d'un geste.</li>
+<li>Les dossiers partagés par d'autres applications, un cloud ou un partage réseau, s'ouvrent par le sélecteur d'Android.</li>
+<li>Copier, déplacer, renommer, créer un dossier, avec la progression et un bouton pour arrêter. Quand un nom est déjà pris, vous choisissez : remplacer, garder les deux, passer ou fusionner.</li>
+<li>Une copie garde un nom temporaire jusqu'à ce qu'elle soit complète : une copie interrompue n'a jamais l'air entière.</li>
+</ul>
+
+<b>Une vraie corbeille</b>
+<ul>
+<li>Ce que vous supprimez attend dans la corbeille, prêt à retrouver sa place, jusqu'à ce qu'elle se vide d'elle-même après le nombre de jours choisi.</li>
+</ul>
+
+<b>Trouver et faire de la place</b>
+<ul>
+<li>Recherche par nom sur tous les volumes, sans tenir compte des accents ni des majuscules.</li>
+<li>Catégories : images, vidéos, audio, documents, archives, APK, téléchargements, gros fichiers et fichiers récents.</li>
+<li>Analyse du stockage par type, par dossier et par fichier.</li>
+<li>Doublons trouvés d'après leur contenu, avec BLAKE3.</li>
+<li>Favoris pour les dossiers où vous revenez souvent.</li>
+</ul>
+
+<b>Aperçus</b>
+<ul>
+<li>Images, PDF, audio, vidéo et texte.</li>
+<li>Fichiers Office et OpenDocument, affichés en texte, diapositives et tableaux.</li>
+<li>Archives ZIP et TAR, avec extraction.</li>
+<li>APK : version, permissions, puis l'installateur d'Android, qui vous redemande.</li>
+</ul>
+
+<b>Permissions</b>
+<ul>
+<li>Accès à tous les fichiers : ce dont tout gestionnaire de fichiers a besoin depuis Android 11 pour lister, copier et garder une corbeille. Sans lui, l'application ouvre quand même les dossiers que vous lui prêtez.</li>
+<li>Installer des applications : seulement quand vous touchez Installer sur un APK.</li>
+<li>Empreinte ou visage : seulement si vous activez le verrouillage de l'application.</li>
+</ul>
+
+Pas de publicité, pas de pisteur, pas de compte. Open source.

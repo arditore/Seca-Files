@@ -92,6 +92,9 @@ abstract class CargoAndroidBuild : DefaultTask() {
                     "--manifest-path", File(crate, "Cargo.toml").absolutePath,
                     "--target-dir", targetDir.absolutePath,
                 )
+                // From the crate's own folder, so rustup reads its rust-toolchain.toml and every
+                // machine compiles with the same Rust.
+                workingDir(crate)
                 environment("CARGO_TARGET_${envKey}_LINKER", linker.absolutePath)
                 environment("CC_$ccKey", linker.absolutePath)
                 environment("AR_$ccKey", File(bin, "llvm-ar$exeSuffix").absolutePath)

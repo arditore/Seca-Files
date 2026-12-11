@@ -10,13 +10,13 @@ android {
     namespace = "com.seca.files"
     // The NDK the Rust engine in core:files is built with, so the native libraries are stripped
     // here by the same tools that linked them.
-    ndkVersion = "30.0.16248370"
+    ndkVersion = providers.gradleProperty("seca.ndkVersion").getOrElse("28.0.13004108")
     defaultConfig {
         applicationId = "com.seca.files"
         // Written out here, not only in the shared convention plugin: F-Droid reads the version
         // of an app from its own build file, and finds nothing in a plugin it does not run.
-        versionCode = 1
-        versionName = "0.1.0-alpha1"
+        versionCode = 2
+        versionName = "0.1.0-alpha2"
     }
     buildFeatures { compose = true }
     // The app's own unit tests check names and constants, not resources. Merging a test

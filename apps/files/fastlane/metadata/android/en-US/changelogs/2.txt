@@ -1,0 +1,1 @@
+First release on F-Droid. Browse your storage, copy and move, a real trash, search, categories, storage analysis, duplicates and previews, with no Internet permission. Nothing pops up after something went through any more: the screen already shows it, and only a failure is told, in a dialog. The Seca suite bar is gone from the home screen.

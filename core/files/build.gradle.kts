@@ -8,8 +8,9 @@ plugins {
 
 android {
     namespace = "com.seca.core.files"
-    // Pinned so the Rust engine is linked, and stripped, by the same NDK on every machine.
-    ndkVersion = "30.0.16248370"
+    // Pinned so the Rust engine is linked, and stripped, by the same NDK on every machine: the
+    // one F-Droid builds the Seca apps with, which is what lets it rebuild the same bytes.
+    ndkVersion = providers.gradleProperty("seca.ndkVersion").getOrElse("28.0.13004108")
 }
 
 ksp {
@@ -51,11 +52,25 @@ if (withRust) {
         apiLevel.set(31)
         // A 64-bit phone, and the emulator. A 32-bit phone gets the Kotlin hashing.
         abis.set(listOf("arm64-v8a", "x86_64"))
-        cargo.set(providers.gradleProperty("seca.cargo").orElse("cargo"))
+        cargo.set(providers.gradleProperty("seca.cargo").orElse(findCargo()))
         cargoTargetDir.set(layout.buildDirectory.dir("cargo"))
         outputDir.set(layout.buildDirectory.dir("generated/jniLibs/fileEngine"))
     }
     androidComponents.onVariants { variant ->
         variant.sources.jniLibs?.addGeneratedSourceDirectory(cargoBuild, CargoAndroidBuild::outputDir)
     }
+}
+
+/**
+ * Cargo from the path, or from rustup's own folder when the path does not have it: a build
+ * started from an IDE, or a later step of a build server, does not always inherit the shell's
+ * PATH. Which toolchain it runs is then up to rust/file_engine/rust-toolchain.toml.
+ */
+fun findCargo(): String {
+    val exe = if (System.getProperty("os.name").startsWith("Windows")) "cargo.exe" else "cargo"
+    val onPath = System.getenv("PATH").orEmpty().split(File.pathSeparator)
+        .map { File(it, exe) }
+        .firstOrNull { it.isFile }
+    val rustup = File(System.getProperty("user.home"), ".cargo/bin/$exe")
+    return (onPath ?: rustup.takeIf { it.isFile })?.absolutePath ?: "cargo"
 }

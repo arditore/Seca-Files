@@ -144,9 +144,11 @@ Google services, and uses neither when they are there.
 ## 🧱 Build
 
 Requirements: JDK 17, the Android SDK (platform `android-37`, build-tools
-36.0.0) and NDK 30.0.16248370, plus a Rust toolchain with the
-`aarch64-linux-android` and `x86_64-linux-android` targets for the checksum
-engine.
+36.0.0) and NDK 28.0.13004108, plus rustup for the checksum engine: Rust
+1.98.1 and its two Android targets are named in
+`rust/file_engine/rust-toolchain.toml`, and rustup fetches them on the first
+build. These are the versions F-Droid builds with, which is what lets it
+rebuild the published APK byte for byte.
 
 ```sh
 ./gradlew :apps:files:assembleDebug
