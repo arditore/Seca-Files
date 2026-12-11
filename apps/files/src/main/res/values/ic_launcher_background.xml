@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The same deep teal for every Seca app: the four icons read as one family,
-         and only the glyph tells them apart. A launcher icon is drawn by the system
+    <!-- White behind the teal drawing, as in the three other Seca icons: the four read as one
+         family, and only the drawing tells them apart. A launcher icon is drawn by the system
          before any Compose theme exists, so it cannot follow the palette. -->
-    <color name="ic_launcher_background">#FF1F6F74</color>
+    <color name="ic_launcher_background">#FFFFFFFF</color>
 </resources>

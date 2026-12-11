@@ -56,8 +56,12 @@ All of it lives in `core/design`; no app defines a colour, a shape or a type sty
   `SecaFastScroller`, `SecaActionButton`.
 - **Icons** (`SecaIcons`): Material path data built into `ImageVector`s by hand, because
   `material-icons-extended` is abandoned. No icon library.
-- **Launcher icons**: one deep teal background `#1F6F74` for every app, the suite bar glyph in
-  `#F7FAFA` scaled 2.5× into the safe zone, the same drawable as the monochrome layer.
+- **Launcher icons**: at the audit, one deep teal background `#1F6F74` for every app and the
+  suite bar glyph in `#F7FAFA`. Since Seca's commit 4c950d9 (#131), each app has a drawing of
+  its own: white background, the drawing in teal at 70 percent of the artist's 108-unit canvas,
+  the gradient version shipped as a 432 px rendering (`drawable-nodpi/ic_launcher_gradient.png`)
+  because Android vectors cannot do its filter, and the flat version as a vector that is also
+  the monochrome layer. Seca Files follows it, from `docs/icon/seca-files-icon.svg`.
 - **Starting window** coloured like the first frame (`seca_launch`), with no splash animation.
 
 ## 3. Navigation and interaction conventions

@@ -34,6 +34,31 @@ asks for, and the build fails if a library ever tries to add it.
 
 Seca Files is **in alpha**.
 
+<table>
+<tr>
+<td width="25%" valign="top" align="center">
+<img src="apps/files/fastlane/metadata/android/en-US/images/icon.png" width="64"><br>
+<b>Seca Files</b><br>
+<sub>files</sub>
+</td>
+<td width="25%" valign="top" align="center">
+<a href="https://github.com/arditore/Seca"><img src="https://raw.githubusercontent.com/arditore/Seca/main/apps/contacts/fastlane/metadata/android/en-US/images/icon.png" width="64"></a><br>
+<b>Seca Contacts</b><br>
+<sub>the address book</sub>
+</td>
+<td width="25%" valign="top" align="center">
+<a href="https://github.com/arditore/Seca"><img src="https://raw.githubusercontent.com/arditore/Seca/main/apps/phone/fastlane/metadata/android/en-US/images/icon.png" width="64"></a><br>
+<b>Seca Phone</b><br>
+<sub>calls</sub>
+</td>
+<td width="25%" valign="top" align="center">
+<a href="https://github.com/arditore/Seca"><img src="https://raw.githubusercontent.com/arditore/Seca/main/apps/messages/fastlane/metadata/android/en-US/images/icon.png" width="64"></a><br>
+<b>Seca Messages</b><br>
+<sub>texts, pictures, Seca Link</sub>
+</td>
+</tr>
+</table>
+
 ## 📁 What it does
 
 - **Browse** the phone's storage, a memory card or a USB stick, with a path bar
@@ -72,6 +97,18 @@ Seca Files is **in alpha**.
 - **No pop-up messages.** What went through is already on the screen, so the
   app does not say it again. Only a failure is told, in a dialog you close.
 - **App lock and private screen**, as in the other Seca apps.
+
+## 🖼️ Screens
+
+> *The suite's design, applied to your files.*
+
+| Home | A folder | A PDF, without leaving the app |
+|---|---|---|
+| <img src="apps/files/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="240"> | <img src="apps/files/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="240"> | <img src="apps/files/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="240"> |
+
+| A name already taken | The trash | Settings |
+|---|---|---|
+| <img src="apps/files/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="240"> | <img src="apps/files/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="240"> | <img src="apps/files/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="240"> |
 
 ## 🔒 What stays on the phone
 
