@@ -1,0 +1,1 @@
+A new icon, drawn for the suite like those of Seca Contacts, Seca Phone and Seca Messages: white, with the folder in teal. "Simple icons", under Home screen in the settings, shows it flat, without the gradient, and switches the other Seca apps with it, as "Plain names" already did.
