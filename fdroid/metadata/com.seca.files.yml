@@ -20,7 +20,7 @@ Builds:
     subdir: apps/files
     sudo:
       - apt-get update
-      - apt-get install -y --no-install-recommends rustup
+      - apt-get install -y --no-install-recommends build-essential rustup
     gradle:
       - yes
     prebuild:

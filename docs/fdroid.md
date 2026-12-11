@@ -5,7 +5,7 @@ rebuild it, and the order a release has to follow.
 
 | | F-Droid | IzzyOnDroid |
 |---|---|---|
-| Seca Files | submitted ([!61736](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61736)), waiting for review | not requested |
+| Seca Files | submitted ([!61736](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61736)), pipeline green and reproducible, waiting for review | not requested |
 
 `fdroid/metadata/com.seca.files.yml` is a copy of the recipe in that merge request. While it
 waits, the recipe lives on the `com.seca.files` branch of `gitlab.com/arditore/fdroiddata`, and a
@@ -37,7 +37,11 @@ The choice cannot be undone once the app is published, so it is made from the fi
 
 - `subdir: apps/files` and `gradle: yes`: the release build of the app module.
 - `sudo` installs **Debian's `rustup` package**, as the Seca Messages recipe does: their
-  reviewers do not want the upstream installer script downloaded and run.
+  reviewers do not want the upstream installer script downloaded and run. It also installs
+  `build-essential`: Cargo links the build scripts of crates such as `rustversion` and
+  `blake3` with the host's C compiler, and their build image has none. The first run of the merge
+  request failed on exactly that, `linker 'cc' not found`, which a build in WSL cannot show
+  because Ubuntu comes with gcc.
 - `prebuild` selects Rust 1.98.1 and adds the two Android targets. The same version and targets
   are named in `rust/file_engine/rust-toolchain.toml`, so a build on any machine takes them.
 - `ndk: 28.0.13004108`, the NDK the other Seca apps build with. Both modules that touch native
@@ -101,8 +105,18 @@ rather than the real path.
 - apksigcopier copying that signature onto the independent rebuild gives a valid APK identical to
   the published one, which is the check F-Droid's server runs.
 
-What was not run here is `fdroid build` itself: the fdroidserver Debian ships is too old for
-today's `fdroiddata`. Their CI runs it on the merge request.
+`fdroid build` itself was not run here, since the fdroidserver Debian ships is too old for
+today's `fdroiddata`. Their CI ran it on the merge request, on 11 December 2026: it built
+`7ecc845` to an unsigned APK with the same SHA-256 as the two builds above, `a81d3f45...`,
+fetched the APK from the release, and reported `...successfully verified` and
+`supplied reference binary has allowed signer 2fdea7b4...`.
+
+Their `check apk` job flags one thing as major, `abi_diff`: `libfile_engine.so` exists for
+arm64-v8a and x86_64, while the AndroidX libraries come in all four ABIs. It is deliberate and
+explained in the merge request. A 32-bit phone installs the armeabi-v7a libraries, finds no
+engine, and `ContentHasher` falls back to SHA-256 in Kotlin: the duplicate finder is slower,
+and a file's details show no BLAKE3 button. Adding the two 32-bit targets would silence it, at
+the cost of two more native libraries in every APK.
 
 0.1.0-alpha1 was built on Windows before any of this and is not in the recipe. It stays on GitHub
 only.

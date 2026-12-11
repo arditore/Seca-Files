@@ -147,7 +147,8 @@ Requirements: JDK 17, the Android SDK (platform `android-37`, build-tools
 36.0.0) and NDK 28.0.13004108, plus rustup for the checksum engine: Rust
 1.98.1 and its two Android targets are named in
 `rust/file_engine/rust-toolchain.toml`, and rustup fetches them on the first
-build. These are the versions F-Droid builds with, which is what lets it
+build. Cargo also needs a C toolchain for the computer itself, to link the
+crates' build scripts (`build-essential` on Debian or Ubuntu). These are the versions F-Droid builds with, which is what lets it
 rebuild the published APK byte for byte.
 
 ```sh
