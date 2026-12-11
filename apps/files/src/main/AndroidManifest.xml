@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- "All files access": what lets a file manager list, copy, move and delete anywhere on
+         the shared storage, and keep a real trash. Granted by the owner in the phone's settings,
+         and revocable there at any time; without it the app still opens folders the owner lends
+         it through the system's picker. No INTERNET permission, ever: the build fails if one
+         appears (see seca.android.offline). -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <!-- Only when the owner taps Install on a package they opened; the phone's own installer
+         then asks them again. Nothing is ever installed by itself. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Fingerprint or phone code, only when the owner turns the app lock on. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- core:suite asks for it to report a scheduled backup that failed. Seca Files schedules
+         no backup and never posts a notification, so it does not keep the permission. -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        tools:node="remove" />
+
+    <!-- Seca Contacts keeps the palette and the black theme the four apps share, readable only
+         by apps signed with the same key. Declared here too: Android grants it only if it was
+         defined when this app was installed, so it holds whichever is installed first. -->
+    <permission
+        android:name="com.seca.permission.READ_PROFILES"
+        android:label="@string/permission_read_profiles"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.seca.permission.READ_PROFILES" />
+
+    <!-- The bar along the bottom opens the other Seca apps, or the phone's own until they are installed. -->
+    <queries>
+        <package android:name="com.seca.contacts" />
+        <package android:name="com.seca.phone" />
+        <package android:name="com.seca.messages" />
+        <!-- "Open with": which apps can open a file is asked of the system when the owner opens one. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".FilesApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SecaFiles">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.SecaFiles"
+            android:windowSoftInputMode="adjustResize">
+            <!-- What another app asks for when it wants "the file manager". -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.APP_FILES" />
+            </intent-filter>
+        </activity>
+        <!-- The launcher entry, named either way (#33). Exactly one is enabled at a time;
+             MainActivity itself is never disabled, because the other Seca apps start it by name. -->
+        <activity-alias
+            android:name=".LauncherSeca"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".LauncherPlain"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/app_name_plain"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Lends one file at a time to the app the owner shares it with or opens it in, for as
+             long as that app has it open. Not exported: nothing can ask it for a file; it only
+             answers for the files this app hands out. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.seca.files.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

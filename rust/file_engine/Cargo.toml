@@ -1,0 +1,25 @@
+[package]
+name = "file_engine"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "The hashing at the heart of Seca Files' duplicate finder, called from Kotlin over JNI."
+publish = false
+
+[lib]
+# cdylib for Android; rlib so `cargo test` can link the pure functions on the host.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# CC0-1.0 / Apache-2.0. SIMD where the CPU has it, portable code where it does not.
+blake3 = "1.8"
+# MIT / Apache-2.0. The raw JNI declarations and nothing else. Pinned to 0.3.0 because 0.3.1
+# only re-exports 0.4, which brings a procedural macro and three parser crates along with it.
+jni-sys = "=0.3.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+debug = false

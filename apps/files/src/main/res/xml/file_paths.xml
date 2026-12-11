@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where the files this app lends to other apps can be: the phone's shared storage, and the
+     memory cards and USB sticks mounted beside it, which sit outside it under /storage. A file
+     is lent only when the owner shares it or opens it in another app. -->
+<paths>
+    <external-path
+        name="storage"
+        path="." />
+    <root-path
+        name="volumes"
+        path="storage" />
+</paths>
