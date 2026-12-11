@@ -180,6 +180,10 @@ rustup component add clippy
 cargo test && cargo clippy --all-targets
 ```
 
+The APKs attached to the releases are built so that F-Droid can rebuild them
+byte for byte and distribute them with this project's signature. How, and where
+the F-Droid submission stands: [docs/fdroid.md](docs/fdroid.md).
+
 ## 🙏 Donations
 
 Seca is free, has no account, no server of mine and nothing to sell. It is paid
@@ -204,7 +208,7 @@ storage is the thing Seca exists not to be.
 
 ## 📜 License
 
-[GPL-3.0-or-later](LICENSE), like the rest of Seca.
+[GPL-3.0-or-later](LICENSE), like Seca Contacts and Seca Phone.
 
 **The code is free; the name is not.** Fork it, change it, ship it, under your
 own name and icon. "Seca" and the app icons are reserved, which is how a fork
