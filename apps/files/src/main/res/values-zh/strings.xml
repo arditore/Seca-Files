@@ -240,7 +240,7 @@
     <string name="secure_erase_hint">删除文件会释放空间，但不会覆盖它。在闪存上，没有应用能保证已删除的文件无法恢复。</string>
     <string name="settings">设置</string>
     <string name="settings_about_hint">版本、许可证</string>
-    <string name="settings_appearance_hint">主题、配色、应用名称</string>
+    <string name="settings_appearance_hint">主题、配色、应用名称和图标</string>
     <string name="settings_display_hint">网格、隐藏文件、排序</string>
     <string name="settings_privacy_hint">留在手机上的内容、权限</string>
     <string name="settings_protection_hint">应用锁、隐私屏幕</string>

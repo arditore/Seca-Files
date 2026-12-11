@@ -19,7 +19,7 @@ F-Droid signs with its own key unless it can rebuild, byte for byte, the APK pub
 it distributes ours. For Seca Files this is not a preference. The app declares two signature
 permissions it shares with Seca Contacts, Seca Phone and Seca Messages:
 `com.seca.permission.READ_PROFILES`, to read the palette Seca Contacts keeps, and
-`com.seca.permission.BACKUP`, for the plain names setting. Android refuses to install an app
+`com.seca.permission.BACKUP`, for the plain names and simple icons settings. Android refuses to install an app
 that declares a permission another app already declared under a different key
 (`INSTALL_FAILED_DUPLICATE_PERMISSION`), so a Seca Files signed by F-Droid could not sit next to
 a Seca Contacts signed by us.

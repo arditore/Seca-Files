@@ -266,7 +266,7 @@
     <string name="secure_erase_hint">Eliminar un archivo libera su espacio pero no lo sobrescribe. En una memoria flash, ninguna app puede garantizar que un archivo eliminado sea irrecuperable.</string>
     <string name="settings">Ajustes</string>
     <string name="settings_about_hint">Versión, licencia</string>
-    <string name="settings_appearance_hint">Tema, paleta, nombres de las aplicaciones</string>
+    <string name="settings_appearance_hint">Tema, paleta, nombres e iconos de las aplicaciones</string>
     <string name="settings_display_hint">Cuadrícula, archivos ocultos, orden</string>
     <string name="settings_privacy_hint">Lo que se queda en el teléfono, permisos</string>
     <string name="settings_protection_hint">Bloqueo, pantalla privada</string>

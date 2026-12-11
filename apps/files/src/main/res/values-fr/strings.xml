@@ -266,7 +266,7 @@
     <string name="secure_erase_hint">Supprimer un fichier libère sa place sans l’écraser. Sur une mémoire flash, aucune appli ne peut garantir qu’un fichier supprimé soit irrécupérable.</string>
     <string name="settings">Paramètres</string>
     <string name="settings_about_hint">Version, licence</string>
-    <string name="settings_appearance_hint">Thème, palette, noms des applications</string>
+    <string name="settings_appearance_hint">Thème, palette, noms et icônes des applications</string>
     <string name="settings_display_hint">Grille, fichiers cachés, tri</string>
     <string name="settings_privacy_hint">Ce qui reste sur ce téléphone, autorisations</string>
     <string name="settings_protection_hint">Verrouillage, écran privé</string>

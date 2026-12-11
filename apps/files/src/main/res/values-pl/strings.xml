@@ -279,7 +279,7 @@
     <string name="secure_erase_hint">Usunięcie pliku zwalnia miejsce, ale go nie nadpisuje. W pamięci flash żadna aplikacja nie zagwarantuje, że usuniętego pliku nie da się odzyskać.</string>
     <string name="settings">Ustawienia</string>
     <string name="settings_about_hint">Wersja, licencja</string>
-    <string name="settings_appearance_hint">Motyw, paleta, nazwy aplikacji</string>
+    <string name="settings_appearance_hint">Motyw, paleta, nazwy i ikony aplikacji</string>
     <string name="settings_display_hint">Siatka, pliki ukryte, sortowanie</string>
     <string name="settings_privacy_hint">Co zostaje w telefonie, uprawnienia</string>
     <string name="settings_protection_hint">Blokada, prywatny ekran</string>

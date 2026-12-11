@@ -61,7 +61,8 @@
                 <category android:name="android.intent.category.APP_FILES" />
             </intent-filter>
         </activity>
-        <!-- The launcher entry, named either way (#33). Exactly one is enabled at a time;
+        <!-- The launcher entry, named either way (#33) and drawn with or without the gradient
+             (#131): four aliases, one per pairing, exactly one enabled at a time (LauncherEntry).
              MainActivity itself is never disabled, because the other Seca apps start it by name. -->
         <activity-alias
             android:name=".LauncherSeca"
@@ -78,6 +79,30 @@
             android:name=".LauncherPlain"
             android:enabled="false"
             android:exported="true"
+            android:label="@string/app_name_plain"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".LauncherSecaSimple"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_simple"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".LauncherPlainSimple"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_simple"
             android:label="@string/app_name_plain"
             android:targetActivity=".MainActivity">
             <intent-filter>

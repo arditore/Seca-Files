@@ -253,7 +253,7 @@
     <string name="secure_erase_hint">Deleting a file frees its space; it does not overwrite it. On flash storage no app can promise that a deleted file is beyond recovery.</string>
     <string name="settings">Settings</string>
     <string name="settings_about_hint">Version, licence</string>
-    <string name="settings_appearance_hint">Theme, palette, app names</string>
+    <string name="settings_appearance_hint">Theme, palette, app names and icons</string>
     <string name="settings_display_hint">Grid, hidden files, order</string>
     <string name="settings_privacy_hint">What stays on this phone, permissions</string>
     <string name="settings_protection_hint">App lock, private screen</string>

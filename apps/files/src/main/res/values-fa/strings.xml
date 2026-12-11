@@ -253,7 +253,7 @@
     <string name="secure_erase_hint">حذف یک فایل فضایش را آزاد می‌کند اما رویش نمی‌نویسد. روی حافظه فلش هیچ برنامه‌ای نمی‌تواند تضمین کند که فایل حذف‌شده قابل بازیابی نیست.</string>
     <string name="settings">تنظیمات</string>
     <string name="settings_about_hint">نسخه، مجوز</string>
-    <string name="settings_appearance_hint">پوسته، رنگ‌بندی، نام برنامه‌ها</string>
+    <string name="settings_appearance_hint">پوسته، رنگ‌بندی، نام و نماد برنامه‌ها</string>
     <string name="settings_display_hint">شبکه، فایل‌های پنهان، ترتیب</string>
     <string name="settings_privacy_hint">آنچه روی گوشی می‌ماند، مجوزها</string>
     <string name="settings_protection_hint">قفل برنامه، صفحه خصوصی</string>

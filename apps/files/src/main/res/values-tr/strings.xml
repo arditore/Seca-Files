@@ -253,7 +253,7 @@
     <string name="secure_erase_hint">Bir dosyayı silmek yerini boşaltır ama üzerine yazmaz. Flash bellekte hiçbir uygulama silinen bir dosyanın kurtarılamayacağını garanti edemez.</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_about_hint">Sürüm, lisans</string>
-    <string name="settings_appearance_hint">Tema, palet, uygulama adları</string>
+    <string name="settings_appearance_hint">Tema, palet, uygulama adları ve simgeleri</string>
     <string name="settings_display_hint">Izgara, gizli dosyalar, sıralama</string>
     <string name="settings_privacy_hint">Telefonda kalanlar, izinler</string>
     <string name="settings_protection_hint">Uygulama kilidi, gizli ekran</string>

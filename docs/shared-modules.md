@@ -42,11 +42,17 @@ that the copies become identical again.
 
 **`core/suite`**
 
-- `values/strings.xml`: `auto_keep_count` is marked as not needing a plural (it
-  is only ever 3, 7, 14 or 30).
-- `AutoBackupSection.kt`: the number of copies kept and the time of the last
-  backup are held in `mutableIntStateOf` and `mutableLongStateOf`, as lint
-  suggests.
+Identical to Seca 36dcbb4 but for one file:
+
+- `ShippedLanguagesTest.kt`: the languages Seca Files ships, which do not
+  include Italian yet.
+
+`LauncherEntry.FAMILY`, the list of apps told when the names or the icons
+change, includes Seca Files on both sides, along with the `com.seca.files`
+query in the manifest: Seca's apps live in another repository, and without the
+two they would never tell Seca Files. The two lint fixes this copy used to
+carry (`auto_keep_count`, `mutableIntStateOf` and `mutableLongStateOf`) are in
+Seca since e7b489c.
 
 **`build-logic`**
 

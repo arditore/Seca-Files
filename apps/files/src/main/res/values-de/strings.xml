@@ -253,7 +253,7 @@
     <string name="secure_erase_hint">Löschen gibt den Platz einer Datei frei, überschreibt sie aber nicht. Auf Flash-Speicher kann keine App versprechen, dass eine gelöschte Datei nicht wiederherstellbar ist.</string>
     <string name="settings">Einstellungen</string>
     <string name="settings_about_hint">Version, Lizenz</string>
-    <string name="settings_appearance_hint">Design, Palette, Namen der Apps</string>
+    <string name="settings_appearance_hint">Design, Palette, Namen und Symbole der Apps</string>
     <string name="settings_display_hint">Raster, versteckte Dateien, Sortierung</string>
     <string name="settings_privacy_hint">Was auf dem Telefon bleibt, Berechtigungen</string>
     <string name="settings_protection_hint">Sperre, privater Bildschirm</string>
