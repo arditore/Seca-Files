@@ -94,22 +94,25 @@ rather than the real path.
 4. Publish the release. The tag appears with the APK already behind it, so their build never
    lands in a window with nothing to fetch.
 
-### What was checked for 0.1.0-alpha2
+### What was checked for each release
 
-- Two builds of `7ecc845`, in two different folders, without the build cache: byte-identical
-  unsigned APKs (`a81d3f45eafe573220259ac8f3c8632716cf88a7751678b3d3a6cbe3cff507fa`).
-- The native library in both ABIs: no build id, no absolute path.
-- The signed APK attached to the release:
-  `3a8b1dba5d40721e21d4107374dcd3b530636858366daeeef8c819b5bdedb3c8`, aligned, signed with the
-  certificate above.
-- apksigcopier copying that signature onto the independent rebuild gives a valid APK identical to
-  the published one, which is the check F-Droid's server runs.
+For each one: two builds of the tagged commit, in two different folders, without the build
+cache, must give the same unsigned APK; the native library in both ABIs must carry no build id
+and no absolute path; the signed APK must be aligned and signed with the certificate above; and
+apksigcopier, copying that signature onto the second build, must give back the published APK
+byte for byte, which is the check F-Droid's server runs.
+
+| Release | Commit | Unsigned APK, both builds | Signed APK on the release |
+|---|---|---|---|
+| 0.1.0-alpha2 | `7ecc845` | `a81d3f45eafe573220259ac8f3c8632716cf88a7751678b3d3a6cbe3cff507fa` | `3a8b1dba5d40721e21d4107374dcd3b530636858366daeeef8c819b5bdedb3c8` |
+| 0.1.0-alpha3 | `ee1b6e9` | `e5cab33d11aa62647f2e195da2c2e9f7636ae18462502c491315a4dba5c6af0c` | `58db22ed9a0ea9799241739180b97ec9cebd8ef3d6799666c5a3d5f0852ac6e7` |
 
 `fdroid build` itself was not run here, since the fdroidserver Debian ships is too old for
-today's `fdroiddata`. Their CI ran it on the merge request, on 11 December 2026: it built
-`7ecc845` to an unsigned APK with the same SHA-256 as the two builds above, `a81d3f45...`,
+today's `fdroiddata`. Their CI ran it on the merge request, on 11 December 2026, for both: each
+time it built the commit to an unsigned APK with the same SHA-256 as the two builds above,
 fetched the APK from the release, and reported `...successfully verified` and
-`supplied reference binary has allowed signer 2fdea7b4...`.
+`supplied reference binary has allowed signer 2fdea7b4...`. The recipe in the merge request now
+carries 0.1.0-alpha3 only, as their template asks before a merge.
 
 Their `check apk` job flags one thing as major, `abi_diff`: `libfile_engine.so` exists for
 arm64-v8a and x86_64, while the AndroidX libraries come in all four ABIs. It is deliberate and
